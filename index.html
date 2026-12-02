@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="KayaGrid AI — a practical AI productivity studio for creators, founders, and teams.">
+  <title>KayaGrid AI — Make your next move</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#17221f",
+            muted: "#6d7772",
+            paper: "#f7f6f2",
+            line: "#e5e8e2",
+            lime: "#d9f36a",
+            forest: "#315b49",
+            mint: "#eaf2eb"
+          },
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"]
+          },
+          boxShadow: {
+            soft: "0 18px 55px rgba(29, 47, 39, .08)",
+            card: "0 4px 18px rgba(29, 47, 39, .05)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: light; scroll-behavior: smooth; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .grid-paper {
+      background-image: linear-gradient(rgba(49,91,73,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(49,91,73,.045) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .tab-button[aria-selected="true"] { color: #17221f; background: #d9f36a; }
+    .tab-button[aria-selected="false"] { color: #6d7772; }
+    .tab-button[aria-selected="false"]:hover { background: #f0f3ed; color: #17221f; }
+    .currency-button[aria-pressed="true"] { background: #17221f; color: white; }
+    .currency-button[aria-pressed="false"] { color: #6d7772; }
+    .modal-open { overflow: hidden; }
+    .output-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+    ::selection { background: #d9f36a; color: #17221f; }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased">
+  <header class="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#top" class="flex shrink-0 items-center gap-2.5" aria-label="KayaGrid AI home">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-ink text-lime">
+          <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M5 5v14M5 12l9-7M9 12l10 7M14 5h5v5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="text-[15px] font-extrabold tracking-tight">kayagrid<span class="text-forest">.ai</span></span>
+      </a>
+      <nav class="hidden items-center gap-7 text-sm font-medium text-muted md:flex" aria-label="Main navigation">
+        <a class="transition hover:text-ink" href="#studio">Studio</a>
+        <a class="transition hover:text-ink" href="#how-it-works">How it works</a>
+        <a class="transition hover:text-ink" href="#pricing">Pricing</a>
+        <a class="transition hover:text-ink" href="#about">About</a>
+      </nav>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex rounded-full border border-line bg-white p-1" aria-label="Billing currency">
+          <button type="button" class="currency-button rounded-full px-3 py-1.5 text-xs font-bold transition" data-currency="INR" aria-pressed="true">₹ INR</button>
+          <button type="button" class="currency-button rounded-full px-3 py-1.5 text-xs font-bold transition" data-currency="USD" aria-pressed="false">$ USD</button>
+        </div>
+        <a href="#studio" class="hidden rounded-full bg-ink px-4 py-2.5 text-xs font-bold text-white transition hover:bg-forest sm:inline-flex">Open studio <span aria-hidden="true" class="ml-2">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="relative overflow-hidden px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-20 lg:px-8">
+      <div class="pointer-events-none absolute -right-36 -top-32 h-[28rem] w-[28rem] rounded-full bg-lime/25 blur-3xl"></div>
+      <div class="pointer-events-none absolute -left-40 top-48 h-80 w-80 rounded-full bg-forest/10 blur-3xl"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_.95fr]">
+        <div>
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/70 px-3 py-1.5 text-xs font-semibold text-forest">
+            <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-forest/50"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-forest"></span></span>
+            Your AI workbench, ready when you are
+          </div>
+          <h1 class="max-w-3xl text-5xl font-semibold leading-[1.04] tracking-[-.055em] sm:text-6xl lg:text-[4.5rem]">Make your next move <span class="font-serif italic font-medium text-forest">remarkable.</span></h1>
+          <p class="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">Six thoughtful AI tools for sharper writing, stronger ideas, and faster momentum. No setup, no API keys — just open the studio and get to work.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#studio" class="inline-flex items-center gap-3 rounded-full bg-ink px-5 py-3.5 text-sm font-bold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-forest">Explore the studio <span class="grid h-6 w-6 place-items-center rounded-full bg-lime text-ink">↘</span></a>
+            <button type="button" id="global-random" class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-3.5 text-sm font-bold transition hover:border-forest/30 hover:bg-mint"><span class="text-base">⤨</span> New random scenario</button>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold text-muted">
+            <span class="inline-flex items-center gap-2"><span class="text-forest">✓</span> Works right in your browser</span>
+            <span class="inline-flex items-center gap-2"><span class="text-forest">✓</span> Always free to try</span>
+            <span class="inline-flex items-center gap-2"><span class="text-forest">✓</span> Built for real-world work</span>
+          </div>
+        </div>
+        <div class="relative mx-auto w-full max-w-[540px]">
+          <div class="absolute -left-5 top-16 z-10 hidden rounded-2xl border border-line bg-white p-3.5 shadow-card sm:block">
+            <div class="flex items-center gap-2 text-[11px] font-bold text-muted"><span class="grid h-7 w-7 place-items-center rounded-lg bg-lime">✦</span> ATS-ready resume</div>
+            <div class="mt-2 text-sm font-bold">96 <span class="text-xs font-medium text-muted">/ 100 match score</span></div>
+            <div class="mt-2 h-1.5 w-36 overflow-hidden rounded-full bg-line"><div class="h-full w-[96%] rounded-full bg-forest"></div></div>
+          </div>
+          <div class="rounded-[2rem] border border-line bg-white p-3 shadow-soft sm:p-5">
+            <div class="flex items-center justify-between border-b border-line px-2 pb-4">
+              <div class="flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-2xl bg-mint text-lg">✦</span><div><p class="text-sm font-bold">KayaGrid Studio</p><p class="text-xs text-muted">A little more done, every day</p></div></div>
+              <span class="rounded-full bg-lime/60 px-3 py-1 text-[10px] font-bold uppercase tracking-wider">Live preview</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 p-2 pt-4 sm:gap-4">
+              <div class="rounded-2xl bg-[#f7f8f4] p-4 sm:p-5">
+                <span class="text-lg">✍️</span><p class="mt-3 text-[11px] font-semibold text-muted">01 / WRITE</p><p class="mt-1 text-sm font-bold">Executive polish</p><p class="mt-2 text-xs leading-5 text-muted">Turn a rough thought into a clear, confident message.</p>
+              </div>
+              <div class="rounded-2xl bg-[#f7f8f4] p-4 sm:p-5">
+                <span class="text-lg">↗️</span><p class="mt-3 text-[11px] font-semibold text-muted">02 / GROW</p><p class="mt-1 text-sm font-bold">Viral analyzer</p><p class="mt-2 text-xs leading-5 text-muted">Find your hook, sharpen your angle, and earn attention.</p>
+              </div>
+              <div class="col-span-2 rounded-2xl bg-ink p-4 text-white sm:p-5">
+                <div class="flex items-center justify-between"><div><p class="text-[11px] font-semibold text-white/55">YOUR WORK, AT A GLANCE</p><p class="mt-1 text-lg font-bold">Momentum looks good on you.</p></div><span class="grid h-11 w-11 place-items-center rounded-2xl bg-lime text-xl text-ink">↗</span></div>
+                <div class="mt-5 grid grid-cols-3 gap-3 border-t border-white/10 pt-4">
+                  <div><p class="text-lg font-bold">06</p><p class="text-[10px] text-white/55">AI tools</p></div><div><p class="text-lg font-bold">∞</p><p class="text-[10px] text-white/55">Fresh variations</p></div><div><p class="text-lg font-bold">0</p><p class="text-[10px] text-white/55">Keys required</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -bottom-5 -right-3 hidden rounded-2xl border border-line bg-white px-4 py-3 shadow-card sm:block">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-muted">Every run is a new idea</p>
+            <div class="mt-1 flex items-center gap-2"><div class="flex -space-x-1"><span class="h-3 w-3 rounded-full border-2 border-white bg-lime"></span><span class="h-3 w-3 rounded-full border-2 border-white bg-forest"></span><span class="h-3 w-3 rounded-full border-2 border-white bg-[#b7c8ec]"></span></div><p class="text-xs font-bold">Dynamic by design</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-line bg-white/50 px-4 py-5 sm:px-6 lg:px-8">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs font-semibold text-muted sm:justify-between">
+        <span>MADE FOR PEOPLE BUILDING WHAT'S NEXT</span><span class="text-ink/70">Founders</span><span class="text-ink/70">Creators</span><span class="text-ink/70">Independent teams</span><span class="text-ink/70">Growing businesses</span>
+      </div>
+    </section>
+
+    <section id="studio" class="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-9 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">The KayaGrid studio</p><h2 class="mt-3 text-3xl font-semibold tracking-[-.04em] sm:text-4xl">Six tools. One focused workspace.</h2><p class="mt-3 max-w-2xl text-sm leading-6 text-muted sm:text-base">Choose a builder, add a little context, and get a useful first draft. Each run brings a fresh variation — no account or API key needed.</p></div>
+          <div class="flex shrink-0 items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-card">
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-lime/70">✳</span><div><p class="text-[10px] font-bold uppercase tracking-wider text-muted">Studio activity</p><p id="generation-count" class="text-sm font-extrabold">Unique Generations: #0</p></div>
+          </div>
+        </div>
+        <div class="overflow-hidden rounded-[1.75rem] border border-line bg-white shadow-soft">
+          <div id="tool-tabs" role="tablist" aria-label="AI builders" class="flex gap-1 overflow-x-auto border-b border-line bg-[#fbfcfa] p-2.5">
+            <button class="tab-button whitespace-nowrap rounded-xl px-4 py-3 text-xs font-bold transition" role="tab" id="tab-resume" aria-controls="panel-resume" aria-selected="true" data-tool="resume">✦ <span class="ml-1.5">Resume & ATS</span></button>
+            <button class="tab-button whitespace-nowrap rounded-xl px-4 py-3 text-xs font-bold transition" role="tab" id="tab-bio" aria-controls="panel-bio" aria-selected="false" data-tool="bio">✍ <span class="ml-1.5">Description & Bio</span></button>
+            <button class="tab-button whitespace-nowrap rounded-xl px-4 py-3 text-xs font-bold transition" role="tab" id="tab-viral" aria-controls="panel-viral" aria-selected="false" data-tool="viral">↗ <span class="ml-1.5">Viral Analyzer</span></button>
+            <button class="tab-button whitespace-nowrap rounded-xl px-4 py-3 text-xs font-bold transition" role="tab" id="tab-polish" aria-controls="panel-polish" aria-selected="false" data-tool="polish">◌ <span class="ml-1.5">Executive Polish</span></button>
+            <button class="tab-button whitespace-nowrap rounded-xl px-4 py-3 text-xs font-bold transition" role="tab" id="tab-email" aria-controls="panel-email" aria-selected="false" data-tool="email">↗ <span class="ml-1.5">Cold Email</span></button>
+            <button class="tab-button whitespace-nowrap rounded-xl px-4 py-3 text-xs font-bold transition" role="tab" id="tab-idea" aria-controls="panel-idea" aria-selected="false" data-tool="idea">✧ <span class="ml-1.5">Growth Ideas</span></button>
+          </div>
+          <div class="grid lg:grid-cols-[.92fr_1.08fr]">
+            <div id="builder-panel" role="tabpanel" aria-labelledby="tab-resume" class="border-b border-line p-5 sm:p-8 lg:border-b-0 lg:border-r">
+              <div class="flex items-start justify-between gap-4">
+                <div><p id="builder-kicker" class="text-[10px] font-bold uppercase tracking-[.18em] text-forest">01 / Career toolkit</p><h3 id="builder-title" class="mt-2 text-2xl font-semibold tracking-tight">AI Resume & ATS Builder</h3><p id="builder-description" class="mt-2 max-w-md text-sm leading-6 text-muted">Build a clean, single-column resume draft that makes your experience easy to scan.</p></div>
+                <span id="builder-icon" class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-lime/70 text-xl">✦</span>
+              </div>
+              <form id="builder-form" class="mt-7 space-y-4"></form>
+              <div class="mt-6 flex flex-wrap gap-2.5">
+                <button id="generate-button" type="button" class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-forest"><span>Generate draft</span><span aria-hidden="true">→</span></button>
+                <button id="randomize-button" type="button" class="rounded-full border border-line bg-white px-4 py-3 text-sm font-bold transition hover:border-forest/30 hover:bg-mint">⤨ Randomize inputs</button>
+              </div>
+              <p class="mt-4 text-[11px] leading-5 text-muted"><span class="font-bold text-forest">Private by default.</span> This demo generates on your device. Your form inputs are not sent to an AI service.</p>
+            </div>
+            <div class="bg-[#fbfcfa] p-5 sm:p-8">
+              <div class="flex items-center justify-between gap-3">
+                <div><div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-forest"></span><p class="text-xs font-bold uppercase tracking-[.14em]">Your result</p></div><p id="result-subtitle" class="mt-1 text-xs text-muted">Your next great draft starts here.</p></div>
+                <button type="button" id="copy-output" class="rounded-full border border-line bg-white px-3.5 py-2 text-xs font-bold text-muted transition hover:text-ink" disabled>Copy result</button>
+              </div>
+              <div id="result-placeholder" class="mt-5 grid min-h-[370px] place-items-center rounded-2xl border border-dashed border-line bg-white/80 p-6 text-center">
+                <div class="max-w-xs"><div class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-mint text-2xl">✧</div><p class="mt-4 font-bold">Your blank page, but better.</p><p class="mt-2 text-sm leading-6 text-muted">Add a few details on the left and let the studio build a strong first draft for you.</p><p class="mt-4 text-[10px] font-bold uppercase tracking-wider text-muted">No keys · No setup · Just momentum</p></div>
+              </div>
+              <div id="result-output" class="mt-5 hidden min-h-[370px] rounded-2xl border border-line bg-white p-5 sm:p-6">
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3"><span id="result-badge" class="rounded-full bg-mint px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-forest">Draft ready</span><span id="result-score" class="text-xs font-bold text-forest"></span></div>
+                <pre id="result-text" class="output-text font-sans text-sm leading-6 text-ink"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
+      <div class="mx-auto max-w-7xl rounded-[1.75rem] bg-ink p-6 text-white sm:p-10">
+        <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div><p class="text-xs font-bold uppercase tracking-[.18em] text-lime">Keep the ideas coming</p><h2 class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Infinite random AI scenarios</h2><p class="mt-2 max-w-xl text-sm leading-6 text-white/65">Pick a spark below to fill the studio and generate a fresh draft instantly.</p></div>
+          <button type="button" id="shuffle-scenarios" class="inline-flex items-center justify-center gap-2 self-start rounded-full border border-white/20 px-4 py-2.5 text-sm font-bold transition hover:bg-white/10 sm:self-auto"><span>⤨</span> Shuffle scenarios</button>
+        </div>
+        <div id="scenario-grid" class="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="grid-paper px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mx-auto max-w-2xl text-center"><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">Less setup, more flow</p><h2 class="mt-3 text-3xl font-semibold tracking-[-.04em] sm:text-4xl">A useful first draft is three clicks away.</h2><p class="mt-4 text-sm leading-6 text-muted sm:text-base">KayaGrid keeps the workflow light so the work stays yours.</p></div>
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          <article class="rounded-2xl border border-line bg-white p-6 shadow-card"><span class="text-xs font-extrabold text-forest">01</span><div class="mt-5 grid h-11 w-11 place-items-center rounded-xl bg-mint text-xl">⌘</div><h3 class="mt-4 font-bold">Choose your builder</h3><p class="mt-2 text-sm leading-6 text-muted">Start with the task at hand, from a resume refresh to your next product idea.</p></article>
+          <article class="rounded-2xl border border-line bg-white p-6 shadow-card"><span class="text-xs font-extrabold text-forest">02</span><div class="mt-5 grid h-11 w-11 place-items-center rounded-xl bg-lime/60 text-xl">✎</div><h3 class="mt-4 font-bold">Add your context</h3><p class="mt-2 text-sm leading-6 text-muted">A few thoughtful details help the studio create a draft that feels relevant.</p></article>
+          <article class="rounded-2xl border border-line bg-white p-6 shadow-card"><span class="text-xs font-extrabold text-forest">03</span><div class="mt-5 grid h-11 w-11 place-items-center rounded-xl bg-[#edf0fa] text-xl">↗</div><h3 class="mt-4 font-bold">Make it your own</h3><p class="mt-2 text-sm leading-6 text-muted">Copy, edit, and iterate. Use random scenarios to explore new angles in seconds.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="infrastructure" class="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+        <div><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">Built for a clear head</p><h2 class="mt-3 max-w-lg text-3xl font-semibold tracking-[-.04em] sm:text-4xl">Managed cloud infrastructure. Less to worry about.</h2><p class="mt-4 max-w-xl text-sm leading-7 text-muted">KayaGrid is designed to feel quick and simple from the first click. The browser-based studio in this demo uses local variation rules — there are no hidden API keys or external AI calls.</p><a href="#studio" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-ink">Try a tool <span>→</span></a></div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-mint text-lg">⌁</span><h3 class="mt-4 text-sm font-bold">Serverless inference</h3><p class="mt-2 text-xs leading-5 text-muted">A production-ready cloud path can scale inference on demand; this demo runs its variation engine locally, with no API calls.</p></div>
+          <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-lime/60 text-lg">⤨</span><h3 class="mt-4 text-sm font-bold">Dynamic variation rules</h3><p class="mt-2 text-xs leading-5 text-muted">Local generation logic varies hooks, wording, metrics, and examples with every run.</p></div>
+          <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-[#edf0fa] text-lg">₹</span><h3 class="mt-4 text-sm font-bold">Dual-currency checkout</h3><p class="mt-2 text-xs leading-5 text-muted">Plan previews in INR or USD, so your pricing is clear wherever you build.</p></div>
+          <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-[#f8ece5] text-lg">◉</span><h3 class="mt-4 text-sm font-bold">Privacy-conscious demo</h3><p class="mt-2 text-xs leading-5 text-muted">Input and draft generation happen in your browser. The demo sends no prompts to a service.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="border-y border-line bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mx-auto max-w-2xl text-center"><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">Simple plans, clear value</p><h2 class="mt-3 text-3xl font-semibold tracking-[-.04em] sm:text-4xl">Room to grow at your pace.</h2><p class="mt-4 text-sm leading-6 text-muted">Start free. Upgrade when you need more room for your ideas.</p>
+          <div class="mt-5 inline-flex rounded-full border border-line bg-paper p-1" aria-label="Pricing currency">
+            <button type="button" class="currency-button rounded-full px-4 py-2 text-xs font-bold transition" data-currency="INR" aria-pressed="true">₹ INR</button><button type="button" class="currency-button rounded-full px-4 py-2 text-xs font-bold transition" data-currency="USD" aria-pressed="false">$ USD</button>
+          </div>
+        </div>
+        <div class="mt-10 grid gap-4 lg:grid-cols-3">
+          <article class="flex flex-col rounded-2xl border border-line bg-paper p-6 sm:p-7"><p class="text-sm font-bold">Starter Free</p><p class="mt-2 text-sm text-muted">A confident first step.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹0" data-usd="$0">₹0</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>✓ Access to all 6 AI builders</li><li>✓ Unlimited local draft variations</li><li>✓ Random scenario explorer</li><li>✓ Copy-ready results</li></ul><button type="button" class="checkout-button mt-8 rounded-full border border-ink px-5 py-3 text-sm font-bold transition hover:bg-ink hover:text-white" data-plan="Starter Free" data-inr="₹0 / month" data-usd="$0 / month">Get started free</button></article>
+          <article class="relative flex flex-col rounded-2xl border-2 border-forest bg-white p-6 shadow-soft sm:p-7"><span class="absolute -top-3 right-6 rounded-full bg-lime px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider">Most popular</span><p class="text-sm font-bold">Creator & Founder Pro</p><p class="mt-2 text-sm text-muted">More focus for your next big thing.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹499" data-usd="$9">₹499</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>✓ Everything in Starter</li><li>✓ Expanded project workspaces</li><li>✓ Save and revisit your drafts</li><li>✓ Priority product support</li></ul><button type="button" class="checkout-button mt-8 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-forest" data-plan="Creator & Founder Pro" data-inr="₹499 / month" data-usd="$9 / month">Preview Pro checkout</button></article>
+          <article class="flex flex-col rounded-2xl border border-line bg-paper p-6 sm:p-7"><p class="text-sm font-bold">Agency & Team</p><p class="mt-2 text-sm text-muted">Better workflows, together.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹1,499" data-usd="$29">₹1,499</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>✓ Everything in Pro</li><li>✓ Shared team workspaces</li><li>✓ Collaborative draft reviews</li><li>✓ Dedicated team onboarding</li></ul><button type="button" class="checkout-button mt-8 rounded-full border border-ink px-5 py-3 text-sm font-bold transition hover:bg-ink hover:text-white" data-plan="Agency & Team" data-inr="₹1,499 / month" data-usd="$29 / month">Preview team checkout</button></article>
+        </div>
+        <p class="mt-5 text-center text-xs text-muted">Checkout preview only — no payment is collected on this demo page.</p>
+      </div>
+    </section>
+
+    <section id="about" class="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_.85fr]">
+        <div class="rounded-[1.75rem] bg-mint p-7 sm:p-10"><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">A little about us</p><h2 class="mt-3 max-w-lg text-3xl font-semibold tracking-[-.04em]">Technology should make the good work easier.</h2><p class="mt-5 max-w-xl text-sm leading-7 text-muted">KayaGrid Technologies is building practical, approachable AI tools for people doing the work — founders, creators, and small teams who want to spend less time staring at a blank page and more time bringing ideas to life.</p><p class="mt-4 text-sm leading-7 text-muted">Founded by Smarth Khanna in New Delhi / NCR, India, KayaGrid is grounded in a simple idea: useful technology should feel clear, human, and within reach.</p><div class="mt-7 flex items-center gap-3"><span class="grid h-11 w-11 place-items-center rounded-full bg-forest text-sm font-bold text-lime">SK</span><div><p class="text-sm font-bold">Smarth Khanna</p><p class="text-xs text-muted">Founder, KayaGrid Technologies</p></div></div></div>
+        <div class="rounded-[1.75rem] border border-line bg-white p-7 sm:p-10"><div class="flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-xl bg-lime/70">⌂</span><div><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">Corporate & verification</p><h3 class="mt-1 text-xl font-bold">Our details, in the open.</h3></div></div>
+          <dl class="mt-7 space-y-5">
+            <div class="flex flex-col justify-between gap-1 border-b border-line pb-4 sm:flex-row sm:gap-4"><dt class="text-xs font-semibold text-muted">Business name</dt><dd class="text-sm font-bold sm:text-right">KayaGrid Technologies</dd></div>
+            <div class="flex flex-col justify-between gap-1 border-b border-line pb-4 sm:flex-row sm:gap-4"><dt class="text-xs font-semibold text-muted">Founder</dt><dd class="text-sm font-bold sm:text-right">Smarth Khanna</dd></div>
+            <div class="flex flex-col justify-between gap-1 border-b border-line pb-4 sm:flex-row sm:gap-4"><dt class="text-xs font-semibold text-muted">Location</dt><dd class="text-sm font-bold sm:text-right">New Delhi / NCR, India</dd></div>
+            <div class="flex flex-col justify-between gap-1 border-b border-line pb-4 sm:flex-row sm:gap-4"><dt class="text-xs font-semibold text-muted">Founder enquiries</dt><dd><button type="button" class="copy-email text-sm font-bold text-forest underline decoration-forest/30 underline-offset-4 hover:text-ink" data-email="founder@kayagrid.tech">founder@kayagrid.tech ⧉</button></dd></div>
+            <div class="flex flex-col justify-between gap-1 sm:flex-row sm:gap-4"><dt class="text-xs font-semibold text-muted">Support</dt><dd><button type="button" class="copy-email text-sm font-bold text-forest underline decoration-forest/30 underline-offset-4 hover:text-ink" data-email="support@kayagrid.tech">support@kayagrid.tech ⧉</button></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-4 pb-16 sm:px-6 lg:px-8">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-[1.75rem] bg-lime p-7 sm:flex-row sm:items-center sm:p-10">
+        <div><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">Your next move starts here</p><h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Turn a little momentum into a lot.</h2><p class="mt-2 text-sm text-ink/70">Pick a tool and make something good today.</p></div>
+        <a href="#studio" class="inline-flex shrink-0 items-center gap-3 rounded-full bg-ink px-5 py-3.5 text-sm font-bold text-white transition hover:bg-forest">Open KayaGrid Studio <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-white px-4 py-8 sm:px-6 lg:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <div><a href="#top" class="text-sm font-extrabold tracking-tight">kayagrid<span class="text-forest">.ai</span></a><p class="mt-1 text-xs text-muted">A KayaGrid Technologies product · New Delhi / NCR, India</p></div>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-muted"><button type="button" class="legal-link hover:text-ink" data-legal="privacy">Privacy Policy</button><button type="button" class="legal-link hover:text-ink" data-legal="terms">Terms of Service</button><button type="button" class="legal-link hover:text-ink" data-legal="refund">Refund Policy</button><a class="hover:text-ink" href="mailto:support@kayagrid.tech">Contact support</a></div>
+      <p class="text-xs text-muted">© <span id="year"></span> KayaGrid Technologies</p>
+    </div>
+  </footer>
+
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4 backdrop-blur-sm" role="presentation">
+    <section id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8">
+      <div class="flex items-start justify-between gap-4"><div><p id="modal-eyebrow" class="text-[10px] font-bold uppercase tracking-[.18em] text-forest">KayaGrid Technologies</p><h2 id="modal-title" class="mt-2 text-2xl font-semibold tracking-tight">Details</h2></div><button type="button" id="modal-close" aria-label="Close dialog" class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-muted transition hover:bg-paper hover:text-ink">✕</button></div>
+      <div id="modal-content" class="mt-5 text-sm leading-7 text-muted"></div>
+      <div id="modal-actions" class="mt-7 flex justify-end"></div>
+    </section>
+  </div>
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-[60] translate-y-4 rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white opacity-0 shadow-soft transition-all" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const tools = {
+        resume: {
+          number: "01", label: "Career toolkit", title: "AI Resume & ATS Builder", description: "Build a clean, single-column resume draft that makes your experience easy to scan.", icon: "✦",
+          fields: [
+            { id: "name", label: "Name", placeholder: "e.g. Aanya Sharma", type: "input" },
+            { id: "city", label: "City", placeholder: "e.g. Bengaluru, India", type: "input" },
+            { id: "role", label: "Target role", placeholder: "e.g. Product Marketing Manager", type: "input" },
+            { id: "skills", label: "Core skills", placeholder: "e.g. Product strategy, analytics, storytelling", type: "textarea" },
+            { id: "experience", label: "Work experience", placeholder: "Share a role, project, or achievement to highlight.", type: "textarea" }
+          ],
+          samples: [
+            { name: "Aanya Sharma", city: "Bengaluru, India", role: "Product Marketing Manager", skills: "Go-to-market, user research, SQL, storytelling, lifecycle marketing", experience: "Led a launch campaign for a B2B SaaS product; partnered with sales and product teams." },
+            { name: "Rohan Mehta", city: "New Delhi, India", role: "Frontend Engineer", skills: "React, TypeScript, accessibility, performance, design systems", experience: "Improved checkout performance and built reusable components for a growing marketplace." },
+            { name: "Maya Chen", city: "Singapore", role: "Growth Product Manager", skills: "Experimentation, analytics, retention, product strategy, SQL", experience: "Owned onboarding experiments for a subscription app and coordinated a cross-functional team." }
+          ]
+        },
+        bio: {
+          number: "02", label: "Brand voice", title: "AI Description & Bio Writer", description: "Turn a product, channel, or brand into a clear story people want to explore.", icon: "✍",
+          fields: [
+            { id: "product", label: "Product or channel", placeholder: "e.g. Aster reusable travel bottle", type: "input" },
+            { id: "audience", label: "Who is it for?", placeholder: "e.g. Thoughtful travelers and everyday commuters", type: "input" },
+            { id: "keywords", label: "Keywords to include", placeholder: "e.g. reusable, lightweight, travel-ready", type: "input" },
+            { id: "tone", label: "Tone or differentiator", placeholder: "e.g. Warm, practical, low-waste", type: "textarea" }
+          ],
+          samples: [
+            { product: "Aster reusable travel bottle", audience: "Thoughtful travelers and everyday commuters", keywords: "reusable, lightweight, travel-ready", tone: "Warm, practical, low-waste" },
+            { product: "The Sunday Studio YouTube channel", audience: "Creative beginners building a calmer routine", keywords: "creative habits, weekly reset, mindful productivity", tone: "Friendly, encouraging, quietly ambitious" },
+            { product: "Nani's Small Batch Masalas", audience: "Home cooks who love regional Indian flavors", keywords: "small batch, authentic spices, home cooking", tone: "Personal, joyful, rooted in tradition" }
+          ]
+        },
+        viral: {
+          number: "03", label: "Audience growth", title: "Viral Score & Hashtags Analyzer", description: "Pressure-test an idea, find a sharper opening, and give your post a stronger chance to travel.", icon: "↗",
+          fields: [
+            { id: "topic", label: "Post or video topic", placeholder: "e.g. Three tiny habits that made my mornings calmer", type: "textarea" },
+            { id: "platform", label: "Platform", placeholder: "e.g. Instagram Reels, TikTok, LinkedIn", type: "input" },
+            { id: "audience", label: "Intended audience", placeholder: "e.g. Busy first-time founders", type: "input" }
+          ],
+          samples: [
+            { topic: "I tried a 10-minute Sunday reset for a month. Here's what surprised me.", platform: "Instagram Reels", audience: "Busy professionals looking for calmer routines" },
+            { topic: "The first 3 things I would do before launching a tiny online shop.", platform: "LinkedIn", audience: "First-time founders and side-project builders" },
+            { topic: "Why your phone photos look flat — and a quick window-light fix.", platform: "TikTok", audience: "Creators learning product photography" }
+          ]
+        },
+        polish: {
+          number: "04", label: "Clear communication", title: "Grammar & Executive Polish", description: "Tidy up rough notes and get a polished version plus a concise alternative.", icon: "◌",
+          fields: [
+            { id: "rough", label: "Paste your rough text", placeholder: "e.g. We was hoping to share the update yesterday but the numbers is still coming in...", type: "textarea" },
+            { id: "context", label: "Where will you use it?", placeholder: "e.g. An update to the leadership team", type: "input" }
+          ],
+          samples: [
+            { rough: "We was hoping to share the update yesterday but the numbers is still coming in. I will send it when we gets the final report.", context: "An update to the leadership team" },
+            { rough: "Hey team, just wanted to check if we can maybe move the meeting because I have a conflict and it would be great if everyone can share their thoughts.", context: "A concise, professional team message" },
+            { rough: "Our launch went really good and we got more sign ups then we expected. The team have worked hard and we should talk about next steps.", context: "A note to company leadership" }
+          ]
+        },
+        email: {
+          number: "05", label: "Partnerships", title: "Cold Email & Pitch Builder", description: "Create a specific, human B2B first touch — with a clear ask and an easy next step.", icon: "↗",
+          fields: [
+            { id: "recipient", label: "Who are you contacting?", placeholder: "e.g. Priya, Head of Growth", type: "input" },
+            { id: "company", label: "Company or industry", placeholder: "e.g. A fast-growing D2C skincare brand", type: "input" },
+            { id: "offer", label: "Your value or offer", placeholder: "e.g. Help improve repeat purchases with lifecycle emails", type: "textarea" },
+            { id: "context", label: "Personalization detail", placeholder: "e.g. Their recent launch of a sensitive-skin range", type: "input" }
+          ],
+          samples: [
+            { recipient: "Priya, Head of Growth", company: "A fast-growing D2C skincare brand", offer: "Help improve repeat purchases with thoughtful lifecycle email journeys", context: "Your recent sensitive-skin range launch" },
+            { recipient: "Arjun, founder", company: "A B2B SaaS company for finance teams", offer: "A focused onboarding review to help new users reach value sooner", context: "Your recent expansion into mid-market teams" },
+            { recipient: "Morgan, Partnerships Lead", company: "A sustainable home goods marketplace", offer: "A co-marketing idea that introduces your products to design-conscious shoppers", context: "Your new maker spotlight series" }
+          ]
+        },
+        idea: {
+          number: "06", label: "Build & grow", title: "Startup & Growth Idea Engine", description: "Turn a promising direction into a practical 14-day MVP plan you can start today.", icon: "✧",
+          fields: [
+            { id: "idea", label: "Your starting idea", placeholder: "e.g. A neighborhood meal-prep club for busy families", type: "textarea" },
+            { id: "audience", label: "Who has this problem?", placeholder: "e.g. Working parents in busy city neighborhoods", type: "input" },
+            { id: "strength", label: "Your unfair advantage", placeholder: "e.g. Local community, food partnerships, strong content", type: "input" }
+          ],
+          samples: [
+            { idea: "A neighborhood meal-prep club for busy families", audience: "Working parents in busy city neighborhoods", strength: "Local community and partnerships with home cooks" },
+            { idea: "A lightweight onboarding checklist for independent fitness coaches", audience: "Solo coaches who manage clients across messaging apps", strength: "A small but engaged creator community" },
+            { idea: "A weekly discovery guide for independent bookstores", audience: "Readers who want to support local shops", strength: "Relationships with local authors and booksellers" }
+          ]
+        }
+      };
+
+      const randomNames = ["Aarav Kapoor", "Nisha Rao", "Dev Patel", "Zoya Khan", "Ishaan Verma", "Mira Shah", "Kabir Sethi", "Leah Martin"];
+      const cities = ["New Delhi, India", "Mumbai, India", "Bengaluru, India", "Hyderabad, India", "Pune, India", "London, UK", "Toronto, Canada", "Singapore"];
+      const roles = ["Product Designer", "Growth Marketing Lead", "Customer Success Manager", "Data Analyst", "Frontend Engineer", "Operations Associate"];
+      const verbs = ["Spearheaded", "Accelerated", "Launched", "Optimized", "Delivered", "Transformed", "Orchestrated", "Elevated"];
+      const openers = ["A quick idea for {company}", "Noticed your work at {company}", "A small growth opportunity", "A thought on your next launch", "Could we help {company} grow?"];
+      const metrics = ["a 24% lift in qualified engagement", "3.2× faster campaign iteration", "18% more returning customers", "a 31% improvement in activation", "12 hours saved each week", "a 22% increase in completed profiles"];
+      const hashtags = ["#BuildInPublic", "#CreatorEconomy", "#StartupLife", "#GrowthMindset", "#SmallBusiness", "#Productivity", "#MarketingTips", "#FounderJourney", "#ContentStrategy", "#IndieHacker", "#DesignThinking", "#MadeInIndia"];
+      let activeTool = "resume";
+      let generationCount = 0;
+      let currency = "INR";
+      let lastOutput = "";
+      let toastTimer;
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const pick = (items) => items[Math.floor(Math.random() * items.length)];
+      const uniquePicks = (items, count) => [...items].sort(() => Math.random() - .5).slice(0, count);
+      const clean = (value, fallback) => (value || "").trim() || fallback;
+      const setFieldValues = (values) => {
+        for (const [id, value] of Object.entries(values)) {
+          const field = $(`#field-${id}`);
+          if (field) field.value = value;
+        }
+      };
+      const readFields = () => Object.fromEntries(tools[activeTool].fields.map(field => [field.id, $(`#field-${field.id}`)?.value.trim() || ""]));
+      const getName = () => pick(randomNames);
+      const getCity = () => pick(cities);
+      const getRole = () => pick(roles);
+      const metric = () => pick(metrics);
+      const verb = () => pick(verbs);
+
+      function renderFields(toolKey, values = null) {
+        const form = $("#builder-form");
+        form.replaceChildren();
+        for (const field of tools[toolKey].fields) {
+          const wrapper = document.createElement("div");
+          const label = document.createElement("label");
+          label.className = "mb-1.5 block text-xs font-bold";
+          label.htmlFor = `field-${field.id}`;
+          label.textContent = field.label;
+          const input = document.createElement(field.type === "textarea" ? "textarea" : "input");
+          input.id = `field-${field.id}`;
+          input.name = field.id;
+          input.placeholder = field.placeholder;
+          input.className = "w-full rounded-xl border border-line bg-[#fbfcfa] px-3.5 py-3 text-sm text-ink outline-none transition placeholder:text-[#a3aaa5] focus:border-forest/60 focus:bg-white focus:ring-2 focus:ring-forest/10";
+          if (field.type === "textarea") {
+            input.rows = field.id === "experience" || field.id === "rough" || field.id === "topic" || field.id === "offer" || field.id === "idea" ? 3 : 2;
+            input.classList.add("resize-y");
+          }
+          wrapper.append(label, input);
+          form.append(wrapper);
+        }
+        if (values) setFieldValues(values);
+      }
+
+      function selectTool(toolKey, shouldScroll = false) {
+        if (!tools[toolKey]) return;
+        activeTool = toolKey;
+        $$(".tab-button").forEach(button => {
+          const selected = button.dataset.tool === toolKey;
+          button.setAttribute("aria-selected", String(selected));
+          button.tabIndex = selected ? 0 : -1;
+        });
+        const tool = tools[toolKey];
+        const panel = $("#builder-panel") || $("[role='tabpanel']");
+        panel.id = `panel-${toolKey}`;
+        panel.setAttribute("aria-labelledby", `tab-${toolKey}`);
+        $("#builder-kicker").textContent = `${tool.number} / ${tool.label}`;
+        $("#builder-title").textContent = tool.title;
+        $("#builder-description").textContent = tool.description;
+        $("#builder-icon").textContent = tool.icon;
+        renderFields(toolKey);
+        if (shouldScroll) $("#studio").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function randomValues(toolKey) {
+        const samples = tools[toolKey].samples;
+        const sample = pick(samples);
+        if (toolKey === "resume") {
+          return { ...sample, name: getName(), city: getCity(), role: getRole() };
+        }
+        return { ...sample };
+      }
+
+      function createResume(data) {
+        const name = clean(data.name, getName());
+        const skills = clean(data.skills, "Communication, problem-solving, collaboration, project delivery");
+        const experience = clean(data.experience, "Partnered with a cross-functional team to deliver a high-impact project.");
+        const impact = metric();
+        return {
+          badge: "ATS-friendly resume",
+          score: `${92 + Math.floor(Math.random() * 8)} / 100 ATS match`,
+          subtitle: "Single-column format · Clear headings · Ready to refine",
+          text: `${name.toUpperCase()}\n${clean(data.city, getCity())}  |  [Email address]  |  [Phone number]\n\nPROFESSIONAL SUMMARY\n${clean(data.role, getRole())} with a track record of turning complex goals into measurable outcomes. Brings a practical, collaborative approach to ${skills.split(",")[0].trim()} and continuous improvement.\n\nCORE SKILLS\n${skills}\n\nPROFESSIONAL EXPERIENCE\n${clean(data.role, getRole())}  |  [Company Name]  |  [Dates]\n• ${verb()} ${experience.charAt(0).toLowerCase() + experience.slice(1).replace(/[.!?]$/, "")}, contributing to ${impact}.\n• Streamlined team workflows and aligned stakeholders around clear priorities, saving 12 hours per month.\n• Built repeatable reporting and feedback loops to improve delivery quality and decision-making.\n\nEDUCATION\n[Degree]  |  [Institution]  |  [Graduation year]\n\nATS NOTES\nUse standard section headings, tailor keywords to each role, and add verified dates and metrics before applying.`
+        };
+      }
+
+      function createBio(data) {
+        const product = clean(data.product, "your next big idea");
+        const audience = clean(data.audience, "people who value thoughtful, everyday essentials");
+        const keywords = clean(data.keywords, "thoughtful design, everyday value, made for you");
+        const differentiator = clean(data.tone, "Made with care for the way you live");
+        const hook = pick([`Meet ${product} — a little upgrade with a lot of thought behind it.`, `Good things fit your life. Say hello to ${product}.`, `For the everyday moments that deserve a better kind of thing: ${product}.`]);
+        const bullets = uniquePicks([`Designed for ${audience.toLowerCase()}`, `${differentiator}`, `Made to bring ${keywords.split(",")[0].trim()} into your everyday`], 3);
+        return { badge: "SEO-ready description", score: "Hook + benefits + CTA", subtitle: "A first draft for your product page, channel, or bio", text: `${hook}\n\n${product} brings a fresh point of view to ${keywords}. Thoughtfully made for ${audience.toLowerCase()}, it makes the small details feel a little more considered.\n\nWHY YOU'LL LOVE IT\n${bullets.map(item => `• ${item}`).join("\n")}\n\n${pick(["Discover your new everyday favorite.", "Find your next little upgrade.", "Explore the details and make it yours."])}\n\nSEO PHRASES TO WEAVE IN\n${keywords}\n\nTip: Add one specific proof point — materials, origin, or a customer result — to make this description unmistakably yours.` };
+      }
+
+      function createViral(data) {
+        const topic = clean(data.topic, "A small change that made my workday feel more focused");
+        const platform = clean(data.platform, "Instagram Reels");
+        const audience = clean(data.audience, "curious people building better habits");
+        const score = 84 + Math.floor(Math.random() * 15);
+        const hooks = uniquePicks([
+          `I wish someone had told me this before I started: ${topic}`,
+          `I tested this for 30 days — here's what actually changed.`,
+          `Stop scrolling if ${audience.toLowerCase()} sounds like you.`,
+          `The tiny detail most people miss about ${topic.toLowerCase()}.`,
+          `Here's the honest version of what happened when I tried this.`,
+          `Three things I learned the hard way about ${topic.toLowerCase()}.`
+        ], 3);
+        const tags = uniquePicks(hashtags, 7);
+        return { badge: "Content potential", score: `${score} / 100 viral potential`, subtitle: `A strategic first pass for ${platform}`, text: `TOPIC\n${topic}\n\nSCROLL-STOPPING HOOKS\n${hooks.map((hook, index) => `${index + 1}. ${hook}`).join("\n")}\n\nRETENTION TIPS\n• Open with the clearest payoff; skip the long setup.\n• Add a pattern break or visual change every 3–5 seconds.\n• Show one specific example before explaining the takeaway.\n• Close with a single question your audience can answer.\n\nRANKED HASHTAGS\n${tags.map((tag, index) => `${index + 1}. ${tag}  ·  ${index < 2 ? "Broad reach" : index < 5 ? "Topic fit" : "Niche community"}`).join("\n")}\n\nAUDIENCE FIT\nWritten for ${audience}. Test one hook at a time; the opening line can change the whole result.` };
+      }
+
+      function polishGrammar(text) {
+        let result = text.trim().replace(/\s+/g, " ");
+        const fixes = [
+          [/\bwe was\b/gi, "we were"], [/\bi was\b/gi, "I was"], [/\bthey was\b/gi, "they were"],
+          [/\bit were\b/gi, "it was"], [/\b(numbers|results|updates|reports) is\b/gi, "$1 are"],
+          [/\b(numbers|results|updates|reports) was\b/gi, "$1 were"], [/\bteam have\b/gi, "team has"],
+          [/\bteam are\b/gi, "team is"], [/\bmore then\b/gi, "more than"], [/\bwent really good\b/gi, "went very well"],
+          [/\bgot\b/gi, "received"], [/\bgets\b/gi, "get"], [/\bwhen we gets\b/gi, "when we get"],
+          [/\bjust wanted to\b/gi, "I’m writing to"], [/\bkindly do the needful\b/gi, "please let me know how you’d like to proceed"],
+          [/\bcan you please\b/gi, "could you"], [/\bASAP\b/gi, "as soon as possible"]
+        ];
+        fixes.forEach(([pattern, replacement]) => { result = result.replace(pattern, replacement); });
+        result = result.replace(/\bi\b/g, "I").replace(/\s+([,.!?])/g, "$1").replace(/([.!?])([A-Z])/g, "$1 $2");
+        if (result && !/[.!?]$/.test(result)) result += ".";
+        return result.charAt(0).toUpperCase() + result.slice(1);
+      }
+
+      function createPolish(data) {
+        const rough = clean(data.rough, "We was hoping to share the update yesterday but the numbers is still coming in.");
+        const polished = polishGrammar(rough);
+        const short = polished.length > 115 ? `${polished.slice(0, 112).replace(/[,;:\s]+$/, "")}…` : polished;
+        const context = clean(data.context, "a professional update");
+        return { badge: "Executive-ready edit", score: "Polished + concise", subtitle: `Refined for ${context.toLowerCase()}`, text: `POLISHED VERSION\n${polished}\n\nCONCISE ALTERNATIVE\n${short}\n\nEDITOR'S NOTE\nThe wording has been tightened for clarity and professional tone. Confirm names, dates, and any factual details before sending.` };
+      }
+
+      function createEmail(data) {
+        const recipient = clean(data.recipient, "there");
+        const company = clean(data.company, "your team");
+        const offer = clean(data.offer, "a practical way to make your next growth milestone easier to reach");
+        const context = clean(data.context, "your recent work");
+        const chosenMetric = metric();
+        const subject = pick(openers).replace("{company}", company);
+        return { badge: "Outreach draft", score: "Specific · Clear · Human", subtitle: "Personalize one more detail before sending", text: `SUBJECT: ${subject}\n\nHi ${recipient.split(/[,\s]/)[0]},\n\nI came across ${context.toLowerCase()} and liked the way ${company} is approaching its next chapter.\n\nI’m reaching out because ${offer.toLowerCase()}. For teams at a similar stage, a focused first step can create ${chosenMetric} without adding unnecessary complexity.\n\nWould a quick 15-minute conversation next week be useful? If now isn’t the right time, no worries — I’d be glad to share a short outline instead.\n\nBest,\nSmarth Khanna\nFounder, KayaGrid Technologies\nfounder@kayagrid.tech\nkayagrid.tech\n\nPERSONALIZATION CHECK\nAdd one genuine observation about ${company} before you hit send. Keep the claim tied to a result you can substantiate.` };
+      }
+
+      function createIdea(data) {
+        const idea = clean(data.idea, "A small service that solves an everyday customer problem");
+        const audience = clean(data.audience, "people who feel this problem regularly");
+        const strength = clean(data.strength, "first-hand customer insight");
+        const symbol = currency === "INR" ? "₹" : "$";
+        const starter = currency === "INR" ? "₹499/month" : "$9/month";
+        const dayPlan = [
+          ["01–02", "Define the problem", `Interview 5 people in ${audience.toLowerCase()}. Write down the exact words they use.`],
+          ["03", "Pick one promise", `Frame ${idea.toLowerCase()} around one outcome customers can understand quickly.`],
+          ["04–05", "Sketch the experience", "Map the first-use journey on paper. Remove steps that don't prove the promise."],
+          ["06–07", "Build the smallest MVP", "Create a landing page and one working core flow. Use manual operations behind the scenes."],
+          ["08", "Set a price hypothesis", `Test a simple paid tier around ${starter}; ask what would make it worth paying for.`],
+          ["09–10", "Invite early users", `Reach out personally to 10 potential users. Lead with the problem, not a feature list.`],
+          ["11", "Watch real usage", "Observe 3 people trying the flow. Note where they pause or ask for help."],
+          ["12", "Improve one friction point", `Use your advantage — ${strength.toLowerCase()} — to make the core moment more valuable.`],
+          ["13", "Ask for a commitment", `Invite early users to pay, pre-order, or book a follow-up. Track the response honestly.`],
+          ["14", "Review and decide", "Compare evidence with your original hypothesis. Choose to iterate, narrow, or stop."]
+        ];
+        return { badge: "14-day MVP blueprint", score: `Pricing lens: ${symbol} · ${currency}`, subtitle: "A validation-first plan — the next step is yours", text: `STARTING IDEA\n${idea}\n\nFOR\n${audience}\n\n14-DAY EXECUTION BLUEPRINT\n${dayPlan.map(([days, title, detail]) => `DAY ${days}  ·  ${title}\n${detail}`).join("\n\n")}\n\nEARLY SUCCESS SIGNALS\n• 5+ conversations confirm the same recurring problem.\n• 3 people complete the core workflow without hand-holding.\n• At least 1 person makes a real commitment at a price you can sustain.\n\nBILLING CURRENCY: ${currency} (${symbol})\nStarter pricing hypothesis: ${starter}\nTreat this as a test, not a promise. Validate willingness to pay with your audience before building a full billing flow.` };
+      }
+
+      const generators = { resume: createResume, bio: createBio, viral: createViral, polish: createPolish, email: createEmail, idea: createIdea };
+
+      function generate() {
+        const result = generators[activeTool](readFields());
+        generationCount += 1;
+        lastOutput = result.text;
+        $("#generation-count").textContent = `Unique Generations: #${generationCount}`;
+        $("#result-subtitle").textContent = result.subtitle;
+        $("#result-badge").textContent = result.badge;
+        $("#result-score").textContent = result.score;
+        $("#result-text").textContent = result.text;
+        $("#result-placeholder").classList.add("hidden");
+        $("#result-output").classList.remove("hidden");
+        $("#copy-output").disabled = false;
+        $("#copy-output").classList.remove("cursor-not-allowed", "opacity-50");
+      }
+
+      function scenarioFor(toolKey) {
+        const sample = pick(tools[toolKey].samples);
+        return toolKey === "resume" ? { ...sample, name: getName(), city: getCity(), role: getRole() } : { ...sample };
+      }
+
+      const scenarioNames = { resume: "A stronger first impression", bio: "A brand story worth remembering", viral: "A hook worth stopping for", polish: "Say it with more clarity", email: "A thoughtful first hello", idea: "A small idea, ready to test" };
+      const scenarioIcons = { resume: "✦", bio: "✍", viral: "↗", polish: "◌", email: "✉", idea: "✧" };
+
+      function renderScenarios() {
+        const keys = uniquePicks(Object.keys(tools), 4);
+        const grid = $("#scenario-grid");
+        grid.replaceChildren();
+        keys.forEach(toolKey => {
+          const scenario = scenarioFor(toolKey);
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "group rounded-2xl border border-white/10 bg-white/[.07] p-4 text-left transition hover:-translate-y-1 hover:border-lime/50 hover:bg-white/[.11]";
+          card.dataset.scenario = toolKey;
+          const icon = document.createElement("span");
+          icon.className = "grid h-9 w-9 place-items-center rounded-xl bg-lime text-ink";
+          icon.textContent = scenarioIcons[toolKey];
+          const name = document.createElement("span");
+          name.className = "mt-4 block text-sm font-bold";
+          name.textContent = scenarioNames[toolKey];
+          const detail = document.createElement("span");
+          detail.className = "mt-1 block min-h-10 text-xs leading-5 text-white/60";
+          detail.textContent = Object.values(scenario).find(value => typeof value === "string") || tools[toolKey].description;
+          const action = document.createElement("span");
+          action.className = "mt-3 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-lime";
+          action.textContent = "Load & generate  →";
+          card.append(icon, name, detail, action);
+          card.addEventListener("click", () => {
+            selectTool(toolKey, true);
+            setFieldValues(scenario);
+            generate();
+          });
+          grid.append(card);
+        });
+      }
+
+      function showToast(message) {
+        const toast = $("#toast");
+        toast.textContent = message;
+        toast.classList.remove("translate-y-4", "opacity-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add("translate-y-4", "opacity-0"), 2600);
+      }
+
+      async function copyText(text, successMessage) {
+        if (!text) {
+          showToast("There’s nothing to copy yet.");
+          return;
+        }
+        try {
+          let copied = false;
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(text);
+              copied = true;
+            } catch (clipboardError) {
+              console.warn("Clipboard API unavailable; trying the compatibility copy method.", clipboardError);
+            }
+          }
+          if (!copied) {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.setAttribute("readonly", "");
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            textarea.style.pointerEvents = "none";
+            document.body.append(textarea);
+            textarea.select();
+            copied = document.execCommand("copy");
+            textarea.remove();
+            if (!copied) throw new Error("Clipboard copy command was not successful.");
+          }
+          showToast(successMessage);
+        } catch (error) {
+          console.error("Clipboard copy failed:", error);
+          showToast("Copy was blocked by your browser. Please select and copy the text.");
+        }
+      }
+
+      function setCurrency(nextCurrency) {
+        currency = nextCurrency;
+        $$("[data-currency]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.currency === currency)));
+        $$(".plan-price").forEach(price => { price.textContent = price.dataset[currency.toLowerCase()]; });
+        $$(".checkout-button").forEach(button => { button.dataset.price = button.dataset[currency.toLowerCase()]; });
+      }
+
+      const legalContent = {
+        privacy: {
+          title: "Privacy Policy",
+          body: `<p><strong class="text-ink">A clear note about this demo.</strong> The KayaGrid AI studio on this page runs its sample generation in your browser. Form inputs and generated drafts are not sent to an AI API or stored by this demo.</p><p class="mt-4">This static page may load Tailwind CSS from its CDN. If you choose to email us, your mail application will open and your message will be handled by your email provider. Avoid entering sensitive personal information into example fields.</p><p class="mt-4">For questions about KayaGrid Technologies or a future hosted service, contact <a class="font-bold text-forest underline" href="mailto:support@kayagrid.tech">support@kayagrid.tech</a>.</p><p class="mt-4 text-xs">This informational policy is for the demo page and is not legal advice.</p>`
+        },
+        terms: {
+          title: "Terms of Service",
+          body: `<p><strong class="text-ink">Using the KayaGrid demo.</strong> This page is provided as a product preview. You may use the generated drafts as starting points, but you are responsible for reviewing, editing, and verifying all content before relying on or publishing it.</p><p class="mt-4">The demo's locally generated text may be inaccurate, incomplete, or unsuitable for your needs. It does not provide legal, career, financial, or professional advice. No account or payment is created by interacting with this static page.</p><p class="mt-4">For service questions, contact <a class="font-bold text-forest underline" href="mailto:support@kayagrid.tech">support@kayagrid.tech</a>.</p><p class="mt-4 text-xs">These demo terms are informational and do not replace formal legal terms for a commercial service.</p>`
+        },
+        refund: {
+          title: "Refund Policy",
+          body: `<p><strong class="text-ink">This is a non-transactional demo.</strong> The checkout controls on this page show a preview only. They do not collect payment, create a subscription, or charge a payment method.</p><p class="mt-4">If you have questions about a future KayaGrid Technologies purchase or subscription, contact <a class="font-bold text-forest underline" href="mailto:support@kayagrid.tech">support@kayagrid.tech</a> with your order details so the team can review your request.</p><p class="mt-4 text-xs">A production service should publish transaction-specific refund terms before accepting payment. This preview is not a substitute for those terms.</p>`
+        }
+      };
+
+      let previousFocus = null;
+      function openModal(title, content, eyebrow = "KayaGrid Technologies", actionLabel = null, onAction = null) {
+        previousFocus = document.activeElement;
+        $("#modal-title").textContent = title;
+        $("#modal-eyebrow").textContent = eyebrow;
+        $("#modal-content").innerHTML = content;
+        const actions = $("#modal-actions");
+        actions.replaceChildren();
+        if (actionLabel && onAction) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "rounded-full bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-forest";
+          button.textContent = actionLabel;
+          button.addEventListener("click", onAction);
+          actions.append(button);
+        }
+        $("#modal-backdrop").classList.remove("hidden");
+        $("#modal-backdrop").classList.add("flex");
+        document.body.classList.add("modal-open");
+        $("#modal-close").focus();
+      }
+
+      function closeModal() {
+        $("#modal-backdrop").classList.add("hidden");
+        $("#modal-backdrop").classList.remove("flex");
+        document.body.classList.remove("modal-open");
+        if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+      }
+
+      function loadGlobalScenario() {
+        const key = pick(Object.keys(tools));
+        selectTool(key, true);
+        setFieldValues(scenarioFor(key));
+        generate();
+      }
+
+      $$("#tool-tabs [role='tab']").forEach((button, index, buttons) => {
+        button.addEventListener("click", () => selectTool(button.dataset.tool));
+        button.addEventListener("keydown", event => {
+          if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          let next = index;
+          if (event.key === "ArrowRight") next = (index + 1) % buttons.length;
+          if (event.key === "ArrowLeft") next = (index - 1 + buttons.length) % buttons.length;
+          if (event.key === "Home") next = 0;
+          if (event.key === "End") next = buttons.length - 1;
+          buttons[next].focus();
+          selectTool(buttons[next].dataset.tool);
+        });
+      });
+      $("#generate-button").addEventListener("click", generate);
+      $("#randomize-button").addEventListener("click", () => setFieldValues(randomValues(activeTool)));
+      $("#global-random").addEventListener("click", loadGlobalScenario);
+      $("#shuffle-scenarios").addEventListener("click", renderScenarios);
+      $("#copy-output").addEventListener("click", () => copyText(lastOutput, "Result copied to clipboard."));
+      $$("[data-currency]").forEach(button => button.addEventListener("click", () => setCurrency(button.dataset.currency)));
+      $$(".checkout-button").forEach(button => button.addEventListener("click", () => {
+        const plan = button.dataset.plan;
+        const price = button.dataset.price || button.dataset.inr;
+        openModal("Checkout preview", `<div class="rounded-2xl bg-mint p-4"><p class="text-xs font-bold uppercase tracking-wider text-forest">Selected plan</p><p class="mt-2 text-lg font-bold text-ink">${plan}</p><p class="mt-1 text-sm text-muted">${price}</p></div><p class="mt-4">This is a preview only. No account will be created and no payment details are requested. Your selected billing currency is <strong class="text-ink">${currency}</strong>.</p><p class="mt-3">For questions about KayaGrid plans, contact <a class="font-bold text-forest underline" href="mailto:support@kayagrid.tech">support@kayagrid.tech</a>.</p>`, "Secure checkout · Preview", "Got it", closeModal);
+      }));
+      $$(".legal-link").forEach(button => button.addEventListener("click", () => {
+        const content = legalContent[button.dataset.legal];
+        openModal(content.title, content.body, "KayaGrid Technologies · Demo policy");
+      }));
+      $$(".copy-email").forEach(button => button.addEventListener("click", () => copyText(button.dataset.email, `${button.dataset.email} copied.`)));
+      $("#modal-close").addEventListener("click", closeModal);
+      $("#modal-backdrop").addEventListener("click", event => { if (event.target === $("#modal-backdrop")) closeModal(); });
+      document.addEventListener("keydown", event => { if (event.key === "Escape" && !$("#modal-backdrop").classList.contains("hidden")) closeModal(); });
+      $("#year").textContent = new Date().getFullYear();
+      selectTool("resume");
+      renderScenarios();
+    })();
+  </script>
+</body>
+</html>
