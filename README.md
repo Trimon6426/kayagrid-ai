@@ -1,8 +1,8 @@
 # KayaGrid Studio
 
-KayaGrid Studio is a browser-based AI productivity workbench for founders, creators, independent teams, and growing businesses. Its six builders create structured drafts using local rules; prompts are not sent to an external AI service.
+KayaGrid Studio is a hybrid local-first AI productivity workbench for founders, creators, independent teams, and growing businesses. Its six browser-based builders create structured drafts, with a cloud-ready product experience and a browser-only demo sign-in flow.
 
-The Starter tier is available at [kayagrid.tech](https://kayagrid.tech). Cloud AI inference, user accounts, paid plans, and checkout are not live. Paid-tier prices shown on the site are planning estimates, not active offers.
+The website preview includes Starter, Pro, and Team plan selection, six-digit demo verification, and local browser session state. Demo verification is not production authentication; cloud services, subscriptions, and payments are not provisioned by this static website.
 
 KayaGrid Technologies was founded by Smarth Khanna. Registered address: Eternia Tower, Mahagun Moderne, Sector 78, Noida, Uttar Pradesh 201307, India. Contact [founder@kayagrid.tech](mailto:founder@kayagrid.tech) or [support@kayagrid.tech](mailto:support@kayagrid.tech).
 
