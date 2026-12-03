@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f6f2">
-  <meta name="description" content="KayaGrid AI — a practical AI productivity studio for creators, founders, and teams.">
-  <title>KayaGrid AI — Make your next move</title>
+  <meta name="description" content="KayaGrid Studio is a practical AI productivity workbench for founders, creators, independent teams, and growing businesses.">
+  <title>KayaGrid Studio — KayaGrid Technologies</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
+    if (window.tailwind) tailwind.config = {
       theme: {
         extend: {
           colors: {
@@ -44,7 +44,6 @@
     .tab-button[aria-selected="false"]:hover { background: #f0f3ed; color: #17221f; }
     .currency-button[aria-pressed="true"] { background: #17221f; color: white; }
     .currency-button[aria-pressed="false"] { color: #6d7772; }
-    .modal-open { overflow: hidden; }
     .output-text { white-space: pre-wrap; overflow-wrap: anywhere; }
     ::selection { background: #d9f36a; color: #17221f; }
   </style>
@@ -52,11 +51,11 @@
 <body class="bg-paper text-ink antialiased">
   <header class="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-xl">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-      <a href="#top" class="flex shrink-0 items-center gap-2.5" aria-label="KayaGrid AI home">
+      <a href="#top" class="flex shrink-0 items-center gap-2.5" aria-label="KayaGrid Studio home">
         <span class="grid h-9 w-9 place-items-center rounded-xl bg-ink text-lime">
           <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M5 5v14M5 12l9-7M9 12l10 7M14 5h5v5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <span class="text-[15px] font-extrabold tracking-tight">kayagrid<span class="text-forest">.ai</span></span>
+        <span class="text-[15px] font-extrabold tracking-tight">kayagrid<span class="text-forest">.tech</span></span>
       </a>
       <nav class="hidden items-center gap-7 text-sm font-medium text-muted md:flex" aria-label="Main navigation">
         <a class="transition hover:text-ink" href="#studio">Studio</a>
@@ -85,7 +84,7 @@
             Your AI workbench, ready when you are
           </div>
           <h1 class="max-w-3xl text-5xl font-semibold leading-[1.04] tracking-[-.055em] sm:text-6xl lg:text-[4.5rem]">Make your next move <span class="font-serif italic font-medium text-forest">remarkable.</span></h1>
-          <p class="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">Six thoughtful AI tools for sharper writing, stronger ideas, and faster momentum. No setup, no API keys — just open the studio and get to work.</p>
+          <p class="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">An active AI productivity workbench for founders, creators, independent teams, and growing businesses. Open six practical builders to shape sharper writing, stronger ideas, and faster momentum.</p>
           <div class="mt-8 flex flex-wrap items-center gap-3">
             <a href="#studio" class="inline-flex items-center gap-3 rounded-full bg-ink px-5 py-3.5 text-sm font-bold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-forest">Explore the studio <span class="grid h-6 w-6 place-items-center rounded-full bg-lime text-ink">↘</span></a>
             <button type="button" id="global-random" class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-3.5 text-sm font-bold transition hover:border-forest/30 hover:bg-mint"><span class="text-base">⤨</span> New random scenario</button>
@@ -105,7 +104,7 @@
           <div class="rounded-[2rem] border border-line bg-white p-3 shadow-soft sm:p-5">
             <div class="flex items-center justify-between border-b border-line px-2 pb-4">
               <div class="flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-2xl bg-mint text-lg">✦</span><div><p class="text-sm font-bold">KayaGrid Studio</p><p class="text-xs text-muted">A little more done, every day</p></div></div>
-              <span class="rounded-full bg-lime/60 px-3 py-1 text-[10px] font-bold uppercase tracking-wider">Live preview</span>
+              <span class="rounded-full bg-lime/60 px-3 py-1 text-[10px] font-bold uppercase tracking-wider">Studio preview</span>
             </div>
             <div class="grid grid-cols-2 gap-3 p-2 pt-4 sm:gap-4">
               <div class="rounded-2xl bg-[#f7f8f4] p-4 sm:p-5">
@@ -139,9 +138,9 @@
     <section id="studio" class="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div class="mx-auto max-w-7xl">
         <div class="mb-9 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">The KayaGrid studio</p><h2 class="mt-3 text-3xl font-semibold tracking-[-.04em] sm:text-4xl">Six tools. One focused workspace.</h2><p class="mt-3 max-w-2xl text-sm leading-6 text-muted sm:text-base">Choose a builder, add a little context, and get a useful first draft. Each run brings a fresh variation — no account or API key needed.</p></div>
+          <div><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">The KayaGrid Studio workbench</p><h2 class="mt-3 text-3xl font-semibold tracking-[-.04em] sm:text-4xl">Six tools. One focused workspace.</h2><p class="mt-3 max-w-2xl text-sm leading-6 text-muted sm:text-base">Choose a builder, add context, and get a useful first draft. The current browser-based workbench generates drafts with local rules; cloud AI, accounts, and saved workspaces are not enabled yet.</p></div>
           <div class="flex shrink-0 items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-card">
-            <span class="grid h-9 w-9 place-items-center rounded-xl bg-lime/70">✳</span><div><p class="text-[10px] font-bold uppercase tracking-wider text-muted">Studio activity</p><p id="generation-count" class="text-sm font-extrabold">Unique Generations: #0</p></div>
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-lime/70">✳</span><div><p class="text-[10px] font-bold uppercase tracking-wider text-muted">Studio activity</p><p id="generation-count" class="text-sm font-extrabold">Drafts created: 0</p></div>
           </div>
         </div>
         <div class="overflow-hidden rounded-[1.75rem] border border-line bg-white shadow-soft">
@@ -164,7 +163,7 @@
                 <button id="generate-button" type="button" class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-forest"><span>Generate draft</span><span aria-hidden="true">→</span></button>
                 <button id="randomize-button" type="button" class="rounded-full border border-line bg-white px-4 py-3 text-sm font-bold transition hover:border-forest/30 hover:bg-mint">⤨ Randomize inputs</button>
               </div>
-              <p class="mt-4 text-[11px] leading-5 text-muted"><span class="font-bold text-forest">Private by default.</span> This demo generates on your device. Your form inputs are not sent to an AI service.</p>
+              <p class="mt-4 text-[11px] leading-5 text-muted"><span class="font-bold text-forest">Runs in your browser.</span> Draft generation uses local rules. Form inputs are not sent to an AI service or stored by KayaGrid.</p>
             </div>
             <div class="bg-[#fbfcfa] p-5 sm:p-8">
               <div class="flex items-center justify-between gap-3">
@@ -207,29 +206,29 @@
 
     <section id="infrastructure" class="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
-        <div><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">Built for a clear head</p><h2 class="mt-3 max-w-lg text-3xl font-semibold tracking-[-.04em] sm:text-4xl">Managed cloud infrastructure. Less to worry about.</h2><p class="mt-4 max-w-xl text-sm leading-7 text-muted">KayaGrid is designed to feel quick and simple from the first click. The browser-based studio in this demo uses local variation rules — there are no hidden API keys or external AI calls.</p><a href="#studio" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-ink">Try a tool <span>→</span></a></div>
+        <div><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">Built for a clear head</p><h2 class="mt-3 max-w-lg text-3xl font-semibold tracking-[-.04em] sm:text-4xl">A useful workbench, built to grow.</h2><p class="mt-4 max-w-xl text-sm leading-7 text-muted">KayaGrid Studio is an active, browser-based productivity workbench. Its six builders generate structured drafts with local variation rules today; external AI inference, cloud workspaces, and account features are not live yet.</p><a href="#studio" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-ink">Try a tool <span>→</span></a></div>
         <div class="grid gap-3 sm:grid-cols-2">
-          <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-mint text-lg">⌁</span><h3 class="mt-4 text-sm font-bold">Serverless inference</h3><p class="mt-2 text-xs leading-5 text-muted">A production-ready cloud path can scale inference on demand; this demo runs its variation engine locally, with no API calls.</p></div>
+          <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-mint text-lg">⌁</span><h3 class="mt-4 text-sm font-bold">Cloud AI status</h3><p class="mt-2 text-xs leading-5 text-muted">Cloud model inference is planned, but is not currently connected. The available builders work in your browser without sending prompts to an AI service.</p></div>
           <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-lime/60 text-lg">⤨</span><h3 class="mt-4 text-sm font-bold">Dynamic variation rules</h3><p class="mt-2 text-xs leading-5 text-muted">Local generation logic varies hooks, wording, metrics, and examples with every run.</p></div>
-          <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-[#edf0fa] text-lg">₹</span><h3 class="mt-4 text-sm font-bold">Dual-currency checkout</h3><p class="mt-2 text-xs leading-5 text-muted">Plan previews in INR or USD, so your pricing is clear wherever you build.</p></div>
-          <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-[#f8ece5] text-lg">◉</span><h3 class="mt-4 text-sm font-bold">Privacy-conscious demo</h3><p class="mt-2 text-xs leading-5 text-muted">Input and draft generation happen in your browser. The demo sends no prompts to a service.</p></div>
+          <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-[#edf0fa] text-lg">₹</span><h3 class="mt-4 text-sm font-bold">Planned monthly pricing</h3><p class="mt-2 text-xs leading-5 text-muted">Pro and team prices are planning estimates in INR or USD. Paid plans and checkout are not available yet.</p></div>
+          <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-[#f8ece5] text-lg">◉</span><h3 class="mt-4 text-sm font-bold">Browser-first privacy</h3><p class="mt-2 text-xs leading-5 text-muted">Draft inputs and results stay in your browser unless you choose to copy or share them.</p></div>
         </div>
       </div>
     </section>
 
     <section id="pricing" class="border-y border-line bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div class="mx-auto max-w-7xl">
-        <div class="mx-auto max-w-2xl text-center"><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">Simple plans, clear value</p><h2 class="mt-3 text-3xl font-semibold tracking-[-.04em] sm:text-4xl">Room to grow at your pace.</h2><p class="mt-4 text-sm leading-6 text-muted">Start free. Upgrade when you need more room for your ideas.</p>
+        <div class="mx-auto max-w-2xl text-center"><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">Simple plans, clear value</p><h2 class="mt-3 text-3xl font-semibold tracking-[-.04em] sm:text-4xl">Room to grow at your pace.</h2><p class="mt-4 text-sm leading-6 text-muted">Use Starter today. Paid tiers and listed prices are planned; billing is not live yet.</p>
           <div class="mt-5 inline-flex rounded-full border border-line bg-paper p-1" aria-label="Pricing currency">
             <button type="button" class="currency-button rounded-full px-4 py-2 text-xs font-bold transition" data-currency="INR" aria-pressed="true">₹ INR</button><button type="button" class="currency-button rounded-full px-4 py-2 text-xs font-bold transition" data-currency="USD" aria-pressed="false">$ USD</button>
           </div>
         </div>
         <div class="mt-10 grid gap-4 lg:grid-cols-3">
-          <article class="flex flex-col rounded-2xl border border-line bg-paper p-6 sm:p-7"><p class="text-sm font-bold">Starter Free</p><p class="mt-2 text-sm text-muted">A confident first step.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹0" data-usd="$0">₹0</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>✓ Access to all 6 AI builders</li><li>✓ Unlimited local draft variations</li><li>✓ Random scenario explorer</li><li>✓ Copy-ready results</li></ul><button type="button" class="checkout-button mt-8 rounded-full border border-ink px-5 py-3 text-sm font-bold transition hover:bg-ink hover:text-white" data-plan="Starter Free" data-inr="₹0 / month" data-usd="$0 / month">Get started free</button></article>
-          <article class="relative flex flex-col rounded-2xl border-2 border-forest bg-white p-6 shadow-soft sm:p-7"><span class="absolute -top-3 right-6 rounded-full bg-lime px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider">Most popular</span><p class="text-sm font-bold">Creator & Founder Pro</p><p class="mt-2 text-sm text-muted">More focus for your next big thing.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹499" data-usd="$9">₹499</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>✓ Everything in Starter</li><li>✓ Expanded project workspaces</li><li>✓ Save and revisit your drafts</li><li>✓ Priority product support</li></ul><button type="button" class="checkout-button mt-8 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-forest" data-plan="Creator & Founder Pro" data-inr="₹499 / month" data-usd="$9 / month">Preview Pro checkout</button></article>
-          <article class="flex flex-col rounded-2xl border border-line bg-paper p-6 sm:p-7"><p class="text-sm font-bold">Agency & Team</p><p class="mt-2 text-sm text-muted">Better workflows, together.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹1,499" data-usd="$29">₹1,499</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>✓ Everything in Pro</li><li>✓ Shared team workspaces</li><li>✓ Collaborative draft reviews</li><li>✓ Dedicated team onboarding</li></ul><button type="button" class="checkout-button mt-8 rounded-full border border-ink px-5 py-3 text-sm font-bold transition hover:bg-ink hover:text-white" data-plan="Agency & Team" data-inr="₹1,499 / month" data-usd="$29 / month">Preview team checkout</button></article>
+          <article class="flex flex-col rounded-2xl border border-line bg-paper p-6 sm:p-7"><p class="text-sm font-bold">Starter Free <span class="ml-1 rounded-full bg-mint px-2 py-1 text-[9px] uppercase tracking-wider text-forest">Available now</span></p><p class="mt-2 text-sm text-muted">A confident first step.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹0" data-usd="$0">₹0</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>✓ Access to all 6 browser-based builders</li><li>✓ Local draft variations</li><li>✓ Random scenario explorer</li><li>✓ Copy-ready results</li></ul><a href="#studio" class="mt-8 rounded-full border border-ink px-5 py-3 text-center text-sm font-bold transition hover:bg-ink hover:text-white">Use Starter free</a></article>
+          <article class="relative flex flex-col rounded-2xl border-2 border-forest bg-white p-6 shadow-soft sm:p-7"><span class="absolute -top-3 right-6 rounded-full bg-lime px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider">Planned tier</span><p class="text-sm font-bold">Creator & Founder Pro</p><p class="mt-2 text-sm text-muted">More focus for your next big thing.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹499" data-usd="$9">₹499</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>Planned: Everything in Starter</li><li>Planned: Expanded project workspaces</li><li>Planned: Save and revisit your drafts</li><li>Planned: Priority product support</li></ul><a href="mailto:support@kayagrid.tech?subject=Creator%20%26%20Founder%20Pro%20access" class="mt-8 rounded-full bg-ink px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-forest">Ask about Pro access</a></article>
+          <article class="flex flex-col rounded-2xl border border-line bg-paper p-6 sm:p-7"><p class="text-sm font-bold">Agency & Team <span class="ml-1 rounded-full bg-mint px-2 py-1 text-[9px] uppercase tracking-wider text-forest">Planned tier</span></p><p class="mt-2 text-sm text-muted">Better workflows, together.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹1,499" data-usd="$29">₹1,499</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>Planned: Everything in Pro</li><li>Planned: Shared team workspaces</li><li>Planned: Collaborative draft reviews</li><li>Planned: Dedicated team onboarding</li></ul><a href="mailto:support@kayagrid.tech?subject=Agency%20%26%20Team%20plan%20enquiry" class="mt-8 rounded-full border border-ink px-5 py-3 text-center text-sm font-bold transition hover:bg-ink hover:text-white">Ask about team access</a></article>
         </div>
-        <p class="mt-5 text-center text-xs text-muted">Checkout preview only — no payment is collected on this demo page.</p>
+        <p class="mt-5 text-center text-xs text-muted">Prices for paid tiers are proposed monthly estimates, not active offers. No accounts, subscriptions, or payments are processed here.</p>
       </div>
     </section>
 
@@ -241,8 +240,8 @@
             <div class="flex flex-col justify-between gap-1 border-b border-line pb-4 sm:flex-row sm:gap-4"><dt class="text-xs font-semibold text-muted">Business name</dt><dd class="text-sm font-bold sm:text-right">KayaGrid Technologies</dd></div>
             <div class="flex flex-col justify-between gap-1 border-b border-line pb-4 sm:flex-row sm:gap-4"><dt class="text-xs font-semibold text-muted">Founder</dt><dd class="text-sm font-bold sm:text-right">Smarth Khanna</dd></div>
             <div class="flex flex-col justify-between gap-1 border-b border-line pb-4 sm:flex-row sm:gap-4"><dt class="text-xs font-semibold text-muted">Location</dt><dd class="text-sm font-bold sm:text-right">New Delhi / NCR, India</dd></div>
-            <div class="flex flex-col justify-between gap-1 border-b border-line pb-4 sm:flex-row sm:gap-4"><dt class="text-xs font-semibold text-muted">Founder enquiries</dt><dd><button type="button" class="copy-email text-sm font-bold text-forest underline decoration-forest/30 underline-offset-4 hover:text-ink" data-email="founder@kayagrid.tech">founder@kayagrid.tech ⧉</button></dd></div>
-            <div class="flex flex-col justify-between gap-1 sm:flex-row sm:gap-4"><dt class="text-xs font-semibold text-muted">Support</dt><dd><button type="button" class="copy-email text-sm font-bold text-forest underline decoration-forest/30 underline-offset-4 hover:text-ink" data-email="support@kayagrid.tech">support@kayagrid.tech ⧉</button></dd></div>
+            <div class="flex flex-col justify-between gap-1 border-b border-line pb-4 sm:flex-row sm:gap-4"><dt class="text-xs font-semibold text-muted">Founder enquiries</dt><dd><a class="text-sm font-bold text-forest underline decoration-forest/30 underline-offset-4 hover:text-ink" href="mailto:founder@kayagrid.tech">founder@kayagrid.tech</a></dd></div>
+            <div class="flex flex-col justify-between gap-1 sm:flex-row sm:gap-4"><dt class="text-xs font-semibold text-muted">Support</dt><dd><a class="text-sm font-bold text-forest underline decoration-forest/30 underline-offset-4 hover:text-ink" href="mailto:support@kayagrid.tech">support@kayagrid.tech</a></dd></div>
           </dl>
         </div>
       </div>
@@ -258,19 +257,12 @@
 
   <footer class="border-t border-line bg-white px-4 py-8 sm:px-6 lg:px-8">
     <div class="mx-auto flex max-w-7xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-      <div><a href="#top" class="text-sm font-extrabold tracking-tight">kayagrid<span class="text-forest">.ai</span></a><p class="mt-1 text-xs text-muted">A KayaGrid Technologies product · New Delhi / NCR, India</p></div>
-      <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-muted"><button type="button" class="legal-link hover:text-ink" data-legal="privacy">Privacy Policy</button><button type="button" class="legal-link hover:text-ink" data-legal="terms">Terms of Service</button><button type="button" class="legal-link hover:text-ink" data-legal="refund">Refund Policy</button><a class="hover:text-ink" href="mailto:support@kayagrid.tech">Contact support</a></div>
+      <div><a href="#top" class="text-sm font-extrabold tracking-tight">kayagrid<span class="text-forest">.tech</span></a><p class="mt-1 text-xs text-muted">KayaGrid Technologies · Founder: Smarth Khanna · New Delhi / NCR, India</p></div>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-muted"><a class="hover:text-ink" href="legal.html#privacy">Privacy Policy</a><a class="hover:text-ink" href="legal.html#terms">Terms of Service</a><a class="hover:text-ink" href="legal.html#refund">Refund Policy</a><a class="hover:text-ink" href="mailto:support@kayagrid.tech?subject=KayaGrid%20Studio%20support">Contact support</a></div>
       <p class="text-xs text-muted">© <span id="year"></span> KayaGrid Technologies</p>
     </div>
   </footer>
 
-  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4 backdrop-blur-sm" role="presentation">
-    <section id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8">
-      <div class="flex items-start justify-between gap-4"><div><p id="modal-eyebrow" class="text-[10px] font-bold uppercase tracking-[.18em] text-forest">KayaGrid Technologies</p><h2 id="modal-title" class="mt-2 text-2xl font-semibold tracking-tight">Details</h2></div><button type="button" id="modal-close" aria-label="Close dialog" class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-muted transition hover:bg-paper hover:text-ink">✕</button></div>
-      <div id="modal-content" class="mt-5 text-sm leading-7 text-muted"></div>
-      <div id="modal-actions" class="mt-7 flex justify-end"></div>
-    </section>
-  </div>
   <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-[60] translate-y-4 rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white opacity-0 shadow-soft transition-all" role="status" aria-live="polite"></div>
 
   <script>
@@ -322,7 +314,7 @@
         polish: {
           number: "04", label: "Clear communication", title: "Grammar & Executive Polish", description: "Tidy up rough notes and get a polished version plus a concise alternative.", icon: "◌",
           fields: [
-            { id: "rough", label: "Paste your rough text", placeholder: "e.g. We was hoping to share the update yesterday but the numbers is still coming in...", type: "textarea" },
+            { id: "rough", label: "Paste your text", placeholder: "Paste a message or notes to polish.", hint: "Rough draft example: “We was hoping to share the update yesterday but the numbers is still coming in.”", type: "textarea" },
             { id: "context", label: "Where will you use it?", placeholder: "e.g. An update to the leadership team", type: "input" }
           ],
           samples: [
@@ -410,6 +402,12 @@
             input.classList.add("resize-y");
           }
           wrapper.append(label, input);
+          if (field.hint) {
+            const hint = document.createElement("p");
+            hint.className = "mt-1.5 text-xs leading-5 text-muted";
+            hint.textContent = field.hint;
+            wrapper.append(hint);
+          }
           form.append(wrapper);
         }
         if (values) setFieldValues(values);
@@ -546,7 +544,7 @@
         const result = generators[activeTool](readFields());
         generationCount += 1;
         lastOutput = result.text;
-        $("#generation-count").textContent = `Unique Generations: #${generationCount}`;
+        $("#generation-count").textContent = `Drafts created: ${generationCount}`;
         $("#result-subtitle").textContent = result.subtitle;
         $("#result-badge").textContent = result.badge;
         $("#result-score").textContent = result.score;
@@ -583,7 +581,8 @@
           name.textContent = scenarioNames[toolKey];
           const detail = document.createElement("span");
           detail.className = "mt-1 block min-h-10 text-xs leading-5 text-white/60";
-          detail.textContent = Object.values(scenario).find(value => typeof value === "string") || tools[toolKey].description;
+          const sampleDetail = Object.values(scenario).find(value => typeof value === "string") || tools[toolKey].description;
+          detail.textContent = toolKey === "polish" ? `Rough draft example: ${sampleDetail}` : sampleDetail;
           const action = document.createElement("span");
           action.className = "mt-3 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-lime";
           action.textContent = "Load & generate  →";
@@ -644,51 +643,6 @@
         currency = nextCurrency;
         $$("[data-currency]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.currency === currency)));
         $$(".plan-price").forEach(price => { price.textContent = price.dataset[currency.toLowerCase()]; });
-        $$(".checkout-button").forEach(button => { button.dataset.price = button.dataset[currency.toLowerCase()]; });
-      }
-
-      const legalContent = {
-        privacy: {
-          title: "Privacy Policy",
-          body: `<p><strong class="text-ink">A clear note about this demo.</strong> The KayaGrid AI studio on this page runs its sample generation in your browser. Form inputs and generated drafts are not sent to an AI API or stored by this demo.</p><p class="mt-4">This static page may load Tailwind CSS from its CDN. If you choose to email us, your mail application will open and your message will be handled by your email provider. Avoid entering sensitive personal information into example fields.</p><p class="mt-4">For questions about KayaGrid Technologies or a future hosted service, contact <a class="font-bold text-forest underline" href="mailto:support@kayagrid.tech">support@kayagrid.tech</a>.</p><p class="mt-4 text-xs">This informational policy is for the demo page and is not legal advice.</p>`
-        },
-        terms: {
-          title: "Terms of Service",
-          body: `<p><strong class="text-ink">Using the KayaGrid demo.</strong> This page is provided as a product preview. You may use the generated drafts as starting points, but you are responsible for reviewing, editing, and verifying all content before relying on or publishing it.</p><p class="mt-4">The demo's locally generated text may be inaccurate, incomplete, or unsuitable for your needs. It does not provide legal, career, financial, or professional advice. No account or payment is created by interacting with this static page.</p><p class="mt-4">For service questions, contact <a class="font-bold text-forest underline" href="mailto:support@kayagrid.tech">support@kayagrid.tech</a>.</p><p class="mt-4 text-xs">These demo terms are informational and do not replace formal legal terms for a commercial service.</p>`
-        },
-        refund: {
-          title: "Refund Policy",
-          body: `<p><strong class="text-ink">This is a non-transactional demo.</strong> The checkout controls on this page show a preview only. They do not collect payment, create a subscription, or charge a payment method.</p><p class="mt-4">If you have questions about a future KayaGrid Technologies purchase or subscription, contact <a class="font-bold text-forest underline" href="mailto:support@kayagrid.tech">support@kayagrid.tech</a> with your order details so the team can review your request.</p><p class="mt-4 text-xs">A production service should publish transaction-specific refund terms before accepting payment. This preview is not a substitute for those terms.</p>`
-        }
-      };
-
-      let previousFocus = null;
-      function openModal(title, content, eyebrow = "KayaGrid Technologies", actionLabel = null, onAction = null) {
-        previousFocus = document.activeElement;
-        $("#modal-title").textContent = title;
-        $("#modal-eyebrow").textContent = eyebrow;
-        $("#modal-content").innerHTML = content;
-        const actions = $("#modal-actions");
-        actions.replaceChildren();
-        if (actionLabel && onAction) {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "rounded-full bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-forest";
-          button.textContent = actionLabel;
-          button.addEventListener("click", onAction);
-          actions.append(button);
-        }
-        $("#modal-backdrop").classList.remove("hidden");
-        $("#modal-backdrop").classList.add("flex");
-        document.body.classList.add("modal-open");
-        $("#modal-close").focus();
-      }
-
-      function closeModal() {
-        $("#modal-backdrop").classList.add("hidden");
-        $("#modal-backdrop").classList.remove("flex");
-        document.body.classList.remove("modal-open");
-        if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
       }
 
       function loadGlobalScenario() {
@@ -718,19 +672,6 @@
       $("#shuffle-scenarios").addEventListener("click", renderScenarios);
       $("#copy-output").addEventListener("click", () => copyText(lastOutput, "Result copied to clipboard."));
       $$("[data-currency]").forEach(button => button.addEventListener("click", () => setCurrency(button.dataset.currency)));
-      $$(".checkout-button").forEach(button => button.addEventListener("click", () => {
-        const plan = button.dataset.plan;
-        const price = button.dataset.price || button.dataset.inr;
-        openModal("Checkout preview", `<div class="rounded-2xl bg-mint p-4"><p class="text-xs font-bold uppercase tracking-wider text-forest">Selected plan</p><p class="mt-2 text-lg font-bold text-ink">${plan}</p><p class="mt-1 text-sm text-muted">${price}</p></div><p class="mt-4">This is a preview only. No account will be created and no payment details are requested. Your selected billing currency is <strong class="text-ink">${currency}</strong>.</p><p class="mt-3">For questions about KayaGrid plans, contact <a class="font-bold text-forest underline" href="mailto:support@kayagrid.tech">support@kayagrid.tech</a>.</p>`, "Secure checkout · Preview", "Got it", closeModal);
-      }));
-      $$(".legal-link").forEach(button => button.addEventListener("click", () => {
-        const content = legalContent[button.dataset.legal];
-        openModal(content.title, content.body, "KayaGrid Technologies · Demo policy");
-      }));
-      $$(".copy-email").forEach(button => button.addEventListener("click", () => copyText(button.dataset.email, `${button.dataset.email} copied.`)));
-      $("#modal-close").addEventListener("click", closeModal);
-      $("#modal-backdrop").addEventListener("click", event => { if (event.target === $("#modal-backdrop")) closeModal(); });
-      document.addEventListener("keydown", event => { if (event.key === "Escape" && !$("#modal-backdrop").classList.contains("hidden")) closeModal(); });
       $("#year").textContent = new Date().getFullYear();
       selectTool("resume");
       renderScenarios();
