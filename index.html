@@ -90,10 +90,6 @@
           <button type="button" class="currency-button rounded-full px-3 py-1.5 text-xs font-bold transition" data-currency="INR" aria-pressed="true">₹ INR</button>
           <button type="button" class="currency-button rounded-full px-3 py-1.5 text-xs font-bold transition" data-currency="USD" aria-pressed="false">$ USD</button>
         </div>
-        <div id="auth-nav" class="flex items-center gap-1.5 sm:gap-2" aria-live="polite">
-          <button type="button" class="rounded-full border border-line bg-white px-3 py-2 text-xs font-bold transition hover:bg-mint" data-auth-open="login">Log in</button>
-          <button type="button" class="rounded-full bg-lime px-3 py-2 text-xs font-bold text-ink transition hover:bg-[#cce85b]" data-auth-open="signup" data-plan="starter">Sign up</button>
-        </div>
         <a href="#studio" class="hidden rounded-full bg-ink px-4 py-2.5 text-xs font-bold text-white transition hover:bg-forest sm:inline-flex">Open KayaGrid Studio <span aria-hidden="true" class="ml-2">↗</span></a>
       </div>
     </div>
@@ -232,9 +228,9 @@
 
     <section id="infrastructure" class="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
-        <div><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">Built for a clear head</p><h2 class="mt-3 max-w-lg text-3xl font-semibold tracking-[-.04em] sm:text-4xl">A useful workbench, built to grow.</h2><p class="mt-4 max-w-xl text-sm leading-7 text-muted">KayaGrid Studio pairs instant browser-side speed with an AWS-ready product architecture designed to support cloud AI, verified accounts, and persistent workspaces.</p><a href="#studio" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-ink">Try a tool <span>→</span></a></div>
+        <div><p class="text-xs font-bold uppercase tracking-[.18em] text-forest">Built for a clear head</p><h2 class="mt-3 max-w-lg text-3xl font-semibold tracking-[-.04em] sm:text-4xl">A useful workbench, built to grow.</h2><p class="mt-4 max-w-xl text-sm leading-7 text-muted">KayaGrid Studio pairs instant browser-side speed with an AWS-ready product architecture designed to support cloud AI and persistent workspaces.</p><a href="#studio" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-ink">Try a tool <span>→</span></a></div>
         <div class="grid gap-3 sm:grid-cols-2">
-          <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-mint text-lg">⌁</span><h3 class="mt-4 text-sm font-bold">Cloud AI status</h3><p class="mt-2 text-xs leading-5 text-muted">AWS-ready cloud architecture designed for scalable infrastructure, low-latency AI generation, OTP authentication, and multi-device workspace sync.</p></div>
+          <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-mint text-lg">⌁</span><h3 class="mt-4 text-sm font-bold">Cloud AI status</h3><p class="mt-2 text-xs leading-5 text-muted">AWS-ready cloud architecture designed for scalable infrastructure, low-latency AI generation, and multi-device workspace sync.</p></div>
           <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-lime/60 text-lg">⤨</span><h3 class="mt-4 text-sm font-bold">Dynamic variation rules</h3><p class="mt-2 text-xs leading-5 text-muted">Local generation logic varies hooks, wording, metrics, and examples with every run.</p></div>
           <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-[#edf0fa] text-lg">₹</span><h3 class="mt-4 text-sm font-bold">Flexible SaaS Plans</h3><p class="mt-2 text-xs leading-5 text-muted">Start free on Starter or unlock Pro and Team cloud workspaces with Founder Beta access.</p></div>
           <div class="rounded-2xl border border-line bg-white p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-[#f8ece5] text-lg">◉</span><h3 class="mt-4 text-sm font-bold">Browser-first privacy</h3><p class="mt-2 text-xs leading-5 text-muted">Draft inputs and results stay in your browser unless you choose to copy or share them.</p></div>
@@ -250,11 +246,11 @@
           </div>
         </div>
         <div class="mt-10 grid gap-4 lg:grid-cols-3">
-          <article class="flex flex-col rounded-2xl border border-line bg-paper p-6 sm:p-7"><p class="text-sm font-bold">Starter Free <span class="ml-1 rounded-full bg-mint px-2 py-1 text-[9px] uppercase tracking-wider text-forest">Available now</span></p><p class="mt-2 text-sm text-muted">A confident first step.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹0" data-usd="$0">₹0</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>✓ Access to all 6 browser-based builders</li><li>✓ Local draft variations</li><li>✓ Random scenario explorer</li><li>✓ Copy-ready results</li></ul><button type="button" data-auth-open="signup" data-plan="starter" class="mt-8 rounded-full border border-ink px-5 py-3 text-center text-sm font-bold transition hover:bg-ink hover:text-white">Use Starter free</button></article>
-          <article class="relative flex flex-col rounded-2xl border-2 border-forest bg-white p-6 shadow-soft sm:p-7"><span class="absolute -top-3 right-6 rounded-full bg-lime px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider">Founder Beta</span><p class="text-sm font-bold">Creator & Founder Pro</p><p class="mt-2 text-sm text-muted">More focus for your next big thing.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹499" data-usd="$9">₹499</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>Everything in Starter</li><li>Expanded project workspaces</li><li>Save and revisit your drafts</li><li>Priority product support</li></ul><button type="button" data-auth-open="signup" data-plan="pro" class="mt-8 rounded-full bg-ink px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-forest">Ask about Pro access</button></article>
-          <article class="flex flex-col rounded-2xl border border-line bg-paper p-6 sm:p-7"><p class="text-sm font-bold">Agency & Team <span class="ml-1 rounded-full bg-mint px-2 py-1 text-[9px] uppercase tracking-wider text-forest">Founder Beta</span></p><p class="mt-2 text-sm text-muted">Better workflows, together.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹1,499" data-usd="$29">₹1,499</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>Everything in Pro</li><li>Shared team workspaces</li><li>Collaborative draft reviews</li><li>Dedicated team onboarding</li></ul><button type="button" data-auth-open="signup" data-plan="team" class="mt-8 rounded-full border border-ink px-5 py-3 text-center text-sm font-bold transition hover:bg-ink hover:text-white">Ask about team access</button></article>
+          <article class="flex flex-col rounded-2xl border border-line bg-paper p-6 sm:p-7"><p class="text-sm font-bold">Starter Free <span class="ml-1 rounded-full bg-mint px-2 py-1 text-[9px] uppercase tracking-wider text-forest">Available now</span></p><p class="mt-2 text-sm text-muted">A confident first step.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹0" data-usd="$0">₹0</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>✓ Access to all 6 browser-based builders</li><li>✓ Local draft variations</li><li>✓ Random scenario explorer</li><li>✓ Copy-ready results</li></ul><a href="#studio" class="mt-8 rounded-full border border-ink px-5 py-3 text-center text-sm font-bold transition hover:bg-ink hover:text-white">Open Studio</a></article>
+          <article class="relative flex flex-col rounded-2xl border-2 border-forest bg-white p-6 shadow-soft sm:p-7"><span class="absolute -top-3 right-6 rounded-full bg-lime px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider">Founder Beta</span><p class="text-sm font-bold">Creator & Founder Pro</p><p class="mt-2 text-sm text-muted">More focus for your next big thing.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹499" data-usd="$9">₹499</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>Everything in Starter</li><li>Expanded project workspaces</li><li>Save and revisit your drafts</li><li>Priority product support</li></ul><a href="mailto:founder@kayagrid.tech?subject=Pro%20access%20enquiry" class="mt-8 rounded-full bg-ink px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-forest">Ask about Pro access</a></article>
+          <article class="flex flex-col rounded-2xl border border-line bg-paper p-6 sm:p-7"><p class="text-sm font-bold">Agency & Team <span class="ml-1 rounded-full bg-mint px-2 py-1 text-[9px] uppercase tracking-wider text-forest">Founder Beta</span></p><p class="mt-2 text-sm text-muted">Better workflows, together.</p><div class="mt-6"><span class="plan-price text-4xl font-semibold tracking-tight" data-inr="₹1,499" data-usd="$29">₹1,499</span><span class="text-sm text-muted"> / month</span></div><ul class="mt-6 flex-1 space-y-3 text-sm text-muted"><li>Everything in Pro</li><li>Shared team workspaces</li><li>Collaborative draft reviews</li><li>Dedicated team onboarding</li></ul><a href="mailto:founder@kayagrid.tech?subject=Team%20access%20enquiry" class="mt-8 rounded-full border border-ink px-5 py-3 text-center text-sm font-bold transition hover:bg-ink hover:text-white">Ask about team access</a></article>
         </div>
-        <p class="mt-5 text-center text-xs text-muted">Founder Beta Pricing: Early access is open for Pro and Team cloud workspaces. Sign up to request access or reach out to <a class="font-semibold text-forest underline" href="mailto:founder@kayagrid.tech">founder@kayagrid.tech</a>.</p>
+        <p class="mt-5 text-center text-xs text-muted">Founder Beta Pricing: Early access is open for Pro and Team cloud workspaces. Email <a class="font-semibold text-forest underline" href="mailto:founder@kayagrid.tech">founder@kayagrid.tech</a> to request access.</p>
       </div>
     </section>
 
@@ -290,14 +286,6 @@
   </footer>
 
   <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-[60] translate-y-4 rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white opacity-0 shadow-soft transition-all" role="status" aria-live="polite"></div>
-
-  <div id="auth-modal" class="fixed inset-0 z-[70] hidden items-center justify-center overflow-y-auto bg-ink/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-    <div class="relative my-auto w-full max-w-lg rounded-3xl border border-line bg-paper p-6 shadow-soft sm:p-8">
-      <button type="button" id="auth-close" class="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-lg text-muted hover:text-ink" aria-label="Close dialog">×</button>
-      <p class="text-xs font-bold uppercase tracking-[.18em] text-forest">KayaGrid Studio · Beta access</p>
-      <div id="auth-content" class="mt-5"></div>
-    </div>
-  </div>
 
   <div id="policy-modal" class="fixed inset-0 z-[80] hidden items-center justify-center overflow-y-auto bg-ink/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="policy-title">
     <div class="relative my-auto max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-line bg-paper p-6 shadow-soft sm:p-8">
@@ -647,168 +635,11 @@
         toastTimer = setTimeout(() => toast.classList.add("translate-y-4", "opacity-0"), 2600);
       }
 
-      const plans = { starter: "Starter Free", pro: "Creator & Founder Pro", team: "Agency & Team" };
-      const authModal = $("#auth-modal");
-      const authContent = $("#auth-content");
-      let authView = "login";
-      let pendingUser = null;
-      let resendTimer = null;
-      let resendSeconds = 30;
-      let priorFocus = null;
-
-      function getSession() {
-        try {
-          const user = JSON.parse(localStorage.getItem("kayagrid-user") || "null");
-          return user && user.verified === true ? user : null;
-        } catch (error) {
-          console.error("Could not read the KayaGrid session:", error);
-          return null;
-        }
-      }
-
-      function renderAuthNav() {
-        const nav = $("#auth-nav");
-        const user = getSession();
-        nav.replaceChildren();
-        if (!user) {
-          nav.innerHTML = '<button type="button" class="rounded-full border border-line bg-white px-3 py-2 text-xs font-bold transition hover:bg-mint" data-auth-open="login">Log in</button><button type="button" class="rounded-full bg-lime px-3 py-2 text-xs font-bold text-ink transition hover:bg-[#cce85b]" data-auth-open="signup" data-plan="starter">Sign up</button>';
-          return;
-        }
-        const identity = document.createElement("div");
-        identity.className = "max-w-20 text-right sm:max-w-32";
-        const name = document.createElement("p");
-        name.className = "max-w-20 truncate text-xs font-bold sm:max-w-32";
-        name.textContent = user.name || user.email;
-        const badge = document.createElement("span");
-        badge.className = "inline-flex max-w-20 truncate rounded-full bg-mint px-1.5 py-0.5 text-[8px] font-bold text-forest sm:max-w-none sm:px-2 sm:text-[9px]";
-        badge.textContent = user.plan === "pro" ? "Pro Trial Active" : user.plan === "team" ? "Team Trial Active" : "Starter Plan";
-        identity.append(name, badge);
-        const logout = document.createElement("button");
-        logout.type = "button";
-        logout.dataset.authLogout = "";
-        logout.className = "rounded-full border border-line bg-white px-2.5 py-2 text-xs font-bold transition hover:bg-mint sm:px-3";
-        logout.textContent = "Log out";
-        nav.append(identity, logout);
-      }
-
-      function openAuth(view = "login", plan = "starter") {
-        priorFocus = document.activeElement;
-        pendingUser = null;
-        authView = view;
-        authModal.classList.remove("hidden");
-        authModal.classList.add("flex");
-        renderAuthView(plan);
-      }
-
-      function closeAuth() {
-        clearInterval(resendTimer);
-        resendTimer = null;
-        authModal.classList.add("hidden");
-        authModal.classList.remove("flex");
-        if (priorFocus instanceof HTMLElement) priorFocus.focus();
-      }
-
-      function renderAuthView(plan = "starter") {
-        clearInterval(resendTimer);
-        resendTimer = null;
-        if (authView === "signup") {
-          authContent.innerHTML = `
-            <h2 id="auth-title" class="text-2xl font-semibold tracking-tight">Create your workspace</h2>
-            <p class="mt-2 text-sm leading-6 text-muted">Start with a plan that fits the way you work.</p>
-            <form id="signup-form" class="mt-6 space-y-4">
-              <label class="block text-xs font-bold" for="signup-name">Full Name<input id="signup-name" name="name" autocomplete="name" required class="mt-1.5 w-full rounded-xl border border-line bg-white px-3.5 py-3 text-sm font-normal outline-none focus:border-forest/60 focus:ring-2 focus:ring-forest/10"></label>
-              <label class="block text-xs font-bold" for="signup-email">Work Email<input id="signup-email" name="email" type="email" autocomplete="email" required class="mt-1.5 w-full rounded-xl border border-line bg-white px-3.5 py-3 text-sm font-normal outline-none focus:border-forest/60 focus:ring-2 focus:ring-forest/10"></label>
-              <label class="block text-xs font-bold" for="signup-password">Password<span class="mt-1.5 flex rounded-xl border border-line bg-white focus-within:border-forest/60 focus-within:ring-2 focus-within:ring-forest/10"><input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required class="min-w-0 flex-1 rounded-l-xl bg-transparent px-3.5 py-3 text-sm font-normal outline-none"><button type="button" class="px-3 text-xs font-semibold text-forest" data-password-toggle="signup-password">Show</button></span></label>
-              <label class="block text-xs font-bold" for="signup-plan">Choose a plan<select id="signup-plan" name="plan" class="mt-1.5 w-full rounded-xl border border-line bg-white px-3.5 py-3 text-sm font-normal outline-none focus:border-forest/60">${Object.entries(plans).map(([key, label]) => `<option value="${key}" ${key === plan ? "selected" : ""}>${label} - ${key === "starter" ? "₹0" : key === "pro" ? "₹499" : "₹1,499"}/mo</option>`).join("")}</select></label>
-              <p class="text-xs leading-5 text-muted">Demo/Beta Mode: this preview does not store passwords or send verification codes.</p>
-              <button type="submit" class="w-full rounded-full bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-forest">Continue to verification</button>
-            </form>
-            <p class="mt-5 text-center text-sm text-muted">Already have an account? <button type="button" class="font-bold text-forest underline underline-offset-4" data-auth-view="login">Log in</button></p>`;
-          $("#signup-plan").value = plans[plan] ? plan : "starter";
-          $("#signup-name").focus();
-          return;
-        }
-        if (authView === "login-otp") {
-          authContent.innerHTML = `
-            <h2 id="auth-title" class="text-2xl font-semibold tracking-tight">Login with OTP</h2>
-            <p class="mt-2 text-sm leading-6 text-muted">Get a one-time verification code for your email.</p>
-            <form id="login-otp-form" class="mt-6 space-y-4"><label class="block text-xs font-bold" for="otp-login-email">Work Email<input id="otp-login-email" name="email" type="email" autocomplete="email" required class="mt-1.5 w-full rounded-xl border border-line bg-white px-3.5 py-3 text-sm font-normal outline-none focus:border-forest/60"></label><p class="text-xs leading-5 text-muted">Demo/Beta Mode: no email is sent; any 6-digit code verifies this preview session.</p><button type="submit" class="w-full rounded-full bg-ink px-5 py-3 text-sm font-bold text-white hover:bg-forest">Send OTP</button></form>
-            <button type="button" class="mt-5 text-sm font-bold text-forest underline underline-offset-4" data-auth-view="login">Login with Password</button>
-            <p class="mt-5 text-center text-sm text-muted">New to KayaGrid? <button type="button" class="font-bold text-forest underline underline-offset-4" data-auth-view="signup">Sign up</button></p>`;
-          $("#otp-login-email").focus();
-          return;
-        }
-        if (authView === "otp") {
-          authContent.innerHTML = `
-            <h2 id="auth-title" class="text-2xl font-semibold tracking-tight">Verify your email</h2>
-            <p class="mt-2 text-sm leading-6 text-muted">Enter the 6-digit verification code sent to <span id="otp-email" class="font-semibold text-ink"></span>.</p>
-            <form id="otp-form" class="mt-6">
-              <div class="flex justify-between gap-2" role="group" aria-label="6-digit verification code">${Array.from({ length: 6 }, (_, index) => `<input class="otp-digit h-12 min-w-0 flex-1 rounded-xl border border-line bg-white text-center text-xl font-bold outline-none focus:border-forest/60 focus:ring-2 focus:ring-forest/10" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="${index === 0 ? "one-time-code" : "off"}" aria-label="Digit ${index + 1}" required>`).join("")}</div>
-              <p class="mt-3 text-xs leading-5 text-muted">Demo/Beta Mode: Enter any 6-digit code to verify.</p>
-              <button type="submit" class="mt-5 w-full rounded-full bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-forest">Verify &amp; Access Workspace</button>
-            </form>
-            <div class="mt-5 flex items-center justify-between text-xs text-muted"><span>Didn't receive a code?</span><button type="button" id="resend-otp" class="font-bold text-forest underline underline-offset-4" disabled>Resend OTP in 30s</button></div>
-            <button type="button" class="mt-5 text-sm font-bold text-muted underline underline-offset-4" data-auth-view="${pendingUser?.signup ? "signup" : "login"}">Back</button>`;
-          $("#otp-email").textContent = pendingUser.email;
-          const digits = $$(".otp-digit", authContent);
-          digits[0].focus();
-          digits.forEach((input, index) => {
-            input.addEventListener("input", () => {
-              input.value = input.value.replace(/\D/g, "").slice(-1);
-              if (input.value && digits[index + 1]) digits[index + 1].focus();
-            });
-            input.addEventListener("keydown", event => {
-              if (event.key === "Backspace" && !input.value && digits[index - 1]) digits[index - 1].focus();
-              if (event.key === "ArrowLeft" && digits[index - 1]) digits[index - 1].focus();
-              if (event.key === "ArrowRight" && digits[index + 1]) digits[index + 1].focus();
-            });
-            input.addEventListener("paste", event => {
-              const pasted = event.clipboardData?.getData("text").replace(/\D/g, "").slice(0, 6);
-              if (!pasted) return;
-              event.preventDefault();
-              [...pasted].forEach((digit, digitIndex) => { if (digits[digitIndex]) digits[digitIndex].value = digit; });
-              digits[Math.min(pasted.length, 5)].focus();
-            });
-          });
-          resendSeconds = 30;
-          const resendButton = $("#resend-otp");
-          resendButton.textContent = `Resend OTP in ${resendSeconds}s`;
-          resendTimer = setInterval(() => {
-            resendSeconds -= 1;
-            if (resendSeconds <= 0) {
-              clearInterval(resendTimer);
-              resendTimer = null;
-              resendButton.disabled = false;
-              resendButton.textContent = "Resend OTP";
-            } else {
-              resendButton.textContent = `Resend OTP in ${resendSeconds}s`;
-            }
-          }, 1000);
-          return;
-        }
-        if (authView === "forgot") {
-          authContent.innerHTML = `
-            <h2 id="auth-title" class="text-2xl font-semibold tracking-tight">Reset your password</h2>
-            <p class="mt-2 text-sm leading-6 text-muted">Enter your work email to continue.</p>
-            <form id="forgot-form" class="mt-6 space-y-4"><label class="block text-xs font-bold" for="forgot-email">Work Email<input id="forgot-email" type="email" autocomplete="email" required class="mt-1.5 w-full rounded-xl border border-line bg-white px-3.5 py-3 text-sm font-normal outline-none focus:border-forest/60"></label><p class="text-xs leading-5 text-muted">Demo/Beta Mode: password reset emails are not sent from this browser preview.</p><button type="submit" class="w-full rounded-full bg-ink px-5 py-3 text-sm font-bold text-white hover:bg-forest">Continue</button></form>
-            <button type="button" class="mt-5 text-sm font-bold text-forest underline underline-offset-4" data-auth-view="login">Back to log in</button>`;
-          $("#forgot-email").focus();
-          return;
-        }
-        authContent.innerHTML = `
-          <h2 id="auth-title" class="text-2xl font-semibold tracking-tight">Welcome back</h2>
-          <p class="mt-2 text-sm leading-6 text-muted">Access your KayaGrid Studio workspace.</p>
-          <div class="mt-5 flex rounded-full border border-line bg-white p-1"><button type="button" class="flex-1 rounded-full bg-ink px-3 py-2 text-xs font-bold text-white" data-auth-view="login">Login with Password</button><button type="button" class="flex-1 rounded-full px-3 py-2 text-xs font-bold text-muted hover:bg-mint" data-auth-view="login-otp">Login with OTP</button></div>
-          <form id="login-password-form" class="mt-5 space-y-4"><label class="block text-xs font-bold" for="login-email">Work Email<input id="login-email" name="email" type="email" autocomplete="email" required class="mt-1.5 w-full rounded-xl border border-line bg-white px-3.5 py-3 text-sm font-normal outline-none focus:border-forest/60"></label><label class="block text-xs font-bold" for="login-password">Password<span class="mt-1.5 flex rounded-xl border border-line bg-white focus-within:border-forest/60"><input id="login-password" name="password" type="password" autocomplete="current-password" required class="min-w-0 flex-1 rounded-l-xl bg-transparent px-3.5 py-3 text-sm font-normal outline-none"><button type="button" class="px-3 text-xs font-semibold text-forest" data-password-toggle="login-password">Show</button></span></label><div class="text-right"><button type="button" class="text-xs font-semibold text-forest underline underline-offset-4" data-auth-view="forgot">Forgot password?</button></div><p class="text-xs leading-5 text-muted">Demo/Beta Mode: credentials are not validated by a server and passwords are never saved.</p><p id="login-error" class="hidden text-xs font-semibold text-red-700" role="alert"></p><button type="submit" class="w-full rounded-full bg-ink px-5 py-3 text-sm font-bold text-white hover:bg-forest">Log in</button></form>
-          <p class="mt-5 text-center text-sm text-muted">New to KayaGrid? <button type="button" class="font-bold text-forest underline underline-offset-4" data-auth-view="signup">Sign up</button></p>`;
-        $("#login-email").focus();
-      }
-
       const policyContent = {
         privacy: {
           title: "Privacy Policy",
           paragraphs: [
-            "KayaGrid Technologies provides KayaGrid Studio. This website preview runs its six draft builders in your browser. The demo sign-in stores only your name, email address, plan selection, and verified-session flag in localStorage on this device. Passwords and draft inputs are not saved by the demo sign-in. Demo verification codes are not sent to or checked by a server.",
+            "KayaGrid Studio runs its six draft builders in your browser without requiring an account. Draft inputs and results stay in your browser unless you choose to copy or share them.",
             "Your browser, website host, and content delivery services may process standard technical request information such as IP address, browser details, and requested resources. KayaGrid does not add advertising trackers to this page. If you email us, we receive the email address and message you choose to send. Do not enter sensitive personal information in the demo.",
             "Cloud sync and hosted AI are product capabilities in development and are not activated by this static preview. For privacy questions or requests, contact support@kayagrid.tech."
           ]
@@ -816,7 +647,7 @@
         terms: {
           title: "Terms of Service",
           paragraphs: [
-            "These terms apply to your use of KayaGrid Studio, provided by KayaGrid Technologies. This website preview includes six browser-based draft builders and a demonstration sign-in experience. The sign-in accepts any six-digit code and is not an authentication or account-security service. It does not create a hosted workspace or connect to a cloud AI service.",
+            "These terms apply to your use of KayaGrid Studio, provided by KayaGrid Technologies. The six browser-based builders create draft suggestions without requiring an account. This preview does not create a hosted workspace or connect to a cloud AI service.",
             "You may use generated drafts as starting points. You are responsible for reviewing and verifying their accuracy, suitability, permissions, and factual claims before relying on or publishing them. Outputs may be incomplete or incorrect and are not legal, financial, career, medical, or other professional advice. Use the site lawfully and do not attempt to disrupt its operation.",
             "The preview is provided as available. Displayed plan selections and trial messages are demonstrations only; no subscription, payment, or cloud workspace is provisioned by this website. Questions about the service can be sent to support@kayagrid.tech."
           ]
@@ -850,150 +681,23 @@
         $("#policy-close").focus();
       }
 
-      function activateSession(user) {
-        try {
-          localStorage.setItem("kayagrid-user", JSON.stringify({ name: user.name, email: user.email, plan: user.plan, verified: true }));
-          const profileKey = `kayagrid-profile-${user.email.toLowerCase()}`;
-          localStorage.setItem(profileKey, JSON.stringify({ name: user.name, email: user.email, plan: user.plan }));
-        } catch (error) {
-          console.error("Could not save the KayaGrid demo session:", error);
-          showToast("Your browser could not save this demo session.");
-          return false;
-        }
-        renderAuthNav();
-        return true;
-      }
-
       document.addEventListener("click", event => {
         const target = event.target instanceof Element ? event.target : null;
-        const opener = target?.closest("[data-auth-open]");
-        if (opener) {
-          openAuth(opener.dataset.authOpen, opener.dataset.plan || "starter");
+        const policyButton = target?.closest("[data-policy]");
+        if (policyButton) {
+          openPolicy(policyButton.dataset.policy);
           return;
         }
-        if (target?.closest("[data-auth-logout]")) {
-          localStorage.removeItem("kayagrid-user");
-          renderAuthNav();
-          showToast("You’ve logged out of this browser.");
-          return;
-        }
-        const viewButton = target?.closest("[data-auth-view]");
-        if (viewButton) {
-          const requestedView = viewButton.dataset.authView;
-          if (requestedView === "signup") authView = "signup";
-          else if (requestedView === "login-otp") authView = "login-otp";
-          else authView = requestedView;
-          renderAuthView(pendingUser?.plan || "starter");
-          return;
-        }
-        const passwordToggle = target?.closest("[data-password-toggle]");
-        if (passwordToggle) {
-          const input = $(`#${passwordToggle.dataset.passwordToggle}`);
-          const showing = input.type === "password";
-          input.type = showing ? "text" : "password";
-          passwordToggle.textContent = showing ? "Hide" : "Show";
-          return;
-        }
-        if (target?.closest("[data-policy]")) {
-          openPolicy(target.closest("[data-policy]").dataset.policy);
-          return;
-        }
-        if (target?.id === "auth-close" || target?.closest("#auth-continue") || target === authModal) closeAuth();
         if (target?.id === "policy-close" || target?.id === "policy-modal") {
           $("#policy-modal").classList.add("hidden");
           $("#policy-modal").classList.remove("flex");
         }
-        if (target?.id === "resend-otp" && !target.disabled) {
-          showToast("A new demo code is ready. Enter any 6 digits.");
-          renderAuthView(pendingUser?.plan || "starter");
-        }
-      });
-
-      authContent.addEventListener("submit", event => {
-        event.preventDefault();
-        const form = event.target;
-        if (form.id === "signup-form") {
-          const formData = new FormData(form);
-          pendingUser = {
-            name: String(formData.get("name")).trim(),
-            email: String(formData.get("email")).trim().toLowerCase(),
-            plan: String(formData.get("plan")),
-            signup: true
-          };
-          authView = "otp";
-          renderAuthView(pendingUser.plan);
-        } else if (form.id === "login-password-form") {
-          const email = $("#login-email").value.trim().toLowerCase();
-          const profileRaw = localStorage.getItem(`kayagrid-profile-${email}`);
-          if (!profileRaw) {
-            const error = $("#login-error");
-            error.textContent = "No demo profile found for this email. Sign up or choose Login with OTP.";
-            error.classList.remove("hidden");
-            return;
-          }
-          let profile;
-          try {
-            profile = JSON.parse(profileRaw);
-          } catch (error) {
-            console.error("Could not read the KayaGrid demo profile:", error);
-            showToast("Could not read that local demo profile.");
-            return;
-          }
-          pendingUser = { ...profile, email, signup: false };
-          if (activateSession(pendingUser)) {
-            closeAuth();
-            showToast("Welcome back to KayaGrid Studio.");
-          }
-        } else if (form.id === "login-otp-form") {
-          pendingUser = { name: "", email: $("#otp-login-email").value.trim().toLowerCase(), plan: "starter", signup: false };
-          if (!pendingUser.name) pendingUser.name = pendingUser.email.split("@")[0];
-          authView = "otp";
-          renderAuthView(pendingUser.plan);
-        } else if (form.id === "otp-form") {
-          const code = $$(".otp-digit", form).map(input => input.value).join("");
-          if (!/^\d{6}$/.test(code)) {
-            showToast("Enter all 6 digits to continue.");
-            return;
-          }
-          const user = { ...pendingUser };
-          if (activateSession(user)) {
-            const paidPlan = user.plan === "pro" || user.plan === "team";
-            authContent.innerHTML = `
-              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-lime text-2xl">✓</span>
-              <h2 id="auth-title" class="mt-4 text-2xl font-semibold tracking-tight">${paidPlan ? `Welcome to KayaGrid ${user.plan === "pro" ? "Pro" : "Team"} Beta!` : "Your Starter workspace is ready."}</h2>
-              <p class="mt-3 text-sm leading-6 text-muted">${paidPlan ? "Your 14-day Founder Beta preview is active. Cloud workspace provisioning is not part of this browser demo. For enterprise billing or team onboarding, contact founder@kayagrid.tech." : "Your demo session is verified and ready on this device."}</p>
-              <button type="button" id="auth-continue" class="mt-6 w-full rounded-full bg-ink px-5 py-3 text-sm font-bold text-white hover:bg-forest">Continue to KayaGrid Studio</button>`;
-            if (!paidPlan) showToast("Email verified. Your Starter demo session is active.");
-          }
-        } else if (form.id === "forgot-form") {
-          showToast("Password reset is available through founder@kayagrid.tech.");
-          authView = "login";
-          renderAuthView();
-        }
       });
 
       document.addEventListener("keydown", event => {
-        if (event.key === "Tab" && !authModal.classList.contains("hidden")) {
-          const focusable = $$("button:not([disabled]), input, select", authModal).filter(element => element.offsetParent !== null);
-          if (focusable.length) {
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-            if (event.shiftKey && document.activeElement === first) {
-              event.preventDefault();
-              last.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
-              event.preventDefault();
-              first.focus();
-            }
-          }
-        }
-        if (event.key === "Escape") {
-          if (!$("#policy-modal").classList.contains("hidden")) {
-            $("#policy-modal").classList.add("hidden");
-            $("#policy-modal").classList.remove("flex");
-          } else if (!authModal.classList.contains("hidden")) {
-            closeAuth();
-          }
+        if (event.key === "Escape" && !$("#policy-modal").classList.contains("hidden")) {
+          $("#policy-modal").classList.add("hidden");
+          $("#policy-modal").classList.remove("flex");
         }
       });
 
@@ -1066,7 +770,6 @@
       $("#copy-output").addEventListener("click", () => copyText(lastOutput, "Result copied to clipboard."));
       $$("[data-currency]").forEach(button => button.addEventListener("click", () => setCurrency(button.dataset.currency)));
       $("#year").textContent = new Date().getFullYear();
-      renderAuthNav();
       selectTool("resume");
       renderScenarios();
     })();
